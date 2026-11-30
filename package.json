@@ -1,0 +1,44 @@
+{
+	"name": "@seal-run/gxp-mcp",
+	"version": "1.1.0",
+	"mcpName": "io.github.opvia/seal-gxp",
+	"description": "Free zero-auth MCP server for FDA Form 483 citations, FY2026 QMSR ISO 13485 counts, 1,608 FDA warning letters, 15,036 openFDA recalls, 503B outsourcing facilities, 269 GxP templates and 4,589 lab instruments.",
+	"license": "MIT",
+	"type": "module",
+	"homepage": "https://seal.run/agents",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/opvia/seal-gxp-mcp.git"
+	},
+	"bugs": {
+		"url": "https://github.com/opvia/seal-gxp-mcp/issues"
+	},
+	"bin": {
+		"seal-gxp-mcp": "./bin/seal-gxp-mcp.mjs"
+	},
+	"files": ["bin/", "server.json", "README.md", "LICENSE"],
+	"keywords": [
+		"mcp",
+		"mcp-server",
+		"model-context-protocol",
+		"fda",
+		"fda-483",
+		"warning-letters",
+		"openfda",
+		"qmsr",
+		"iso-13485",
+		"21-cfr-part-11",
+		"eu-gmp-annex-11",
+		"gxp",
+		"pharma",
+		"biotech",
+		"medical-devices",
+		"eqms",
+		"lims",
+		"ebr",
+		"seal"
+	],
+	"engines": {
+		"node": ">=18.0.0"
+	}
+}
