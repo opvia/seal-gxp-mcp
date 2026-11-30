@@ -1,5 +1,7 @@
 # Seal GxP & FDA Regulatory Intelligence MCP Server
 
+[![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
+
 Free, public, zero-authentication **Model Context Protocol (MCP)** server for life-sciences quality, regulatory affairs, manufacturing, and laboratory teams — backed by verified primary-source FDA.gov, openFDA, eCFR, EU GMP, and ISO 13485 datasets hosted on **[Seal](https://seal.run/agents)**.
 
 - **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp`
