@@ -8,8 +8,8 @@ Free, public, zero-authentication **Model Context Protocol (MCP)** server for li
 - **Authentication:** None required (public, read-only, zero API key)
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
-- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **3,950+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-enforcement-report-2026.md`)
-- **Interactive web explorers & annual report:** [2026 State of FDA GxP Enforcement Report](https://seal.run/tools/fda-enforcement-report-2026) · [All 27 Free GxP Tools](https://seal.run/tools)
+- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **4,200+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-enforcement-report-2026.md`)
+- **Interactive web explorers & annual report:** [2026 State of FDA GxP Enforcement Report](https://seal.run/tools/fda-enforcement-report-2026) · [All 31 Free GxP Tools](https://seal.run/tools)
 
 ---
 
