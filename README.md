@@ -2,6 +2,8 @@
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
+[![Seal GxP MCP & ChatGPT App](https://seal.run/api/badge?metric=mcp)](https://seal.run/agents)
+[![FDA Form 483s](https://seal.run/api/badge?metric=fda-483)](https://seal.run/tools/fda-enforcement-report-2026)
 
 Free, public, zero-authentication **Model Context Protocol (MCP)** server for life-sciences quality, regulatory affairs, manufacturing, and laboratory teams — backed by verified primary-source FDA.gov, openFDA, eCFR, EU GMP, and ISO 13485 datasets hosted on **[Seal](https://seal.run/agents)**.
 
@@ -91,3 +93,17 @@ For clean CSV/JSON downloads of these datasets, see [`opvia/fda-gxp-datasets`](h
 ## License
 
 MIT — maintained by [Seal (Opvia Ltd)](https://seal.run).
+
+## ChatGPT App (OpenAI Apps SDK) & Claude MCP Apps UI
+
+`https://seal.run/api/mcp` implements both **SEP-1865 MCP Apps** (`text/html;profile=mcp-app`) and **ChatGPT Apps SDK** compatibility metadata (`_meta["openai/outputTemplate"]`, `readOnlyHint: true`, strict CSP). Compatible hosts render three interactive inline cards:
+
+- `ui://seal/fda-intelligence.html` — KPI strip, filterable FDA Form 483 / FY2026 QMSR / Warning Letter / 503B / recall tables, 15-day response timelines, USP `<797>` BUD calculations, and direct `fda.gov` & `seal.run` links
+- `ui://seal/gxp-templates.html` — One-click editable Word (`.docx`), Excel (`.xlsx`), clean Markdown (`.md`), and Read-Only Neil links
+- `ui://seal/gxp-compare.html` — Vendor-cited GxP software comparisons, 4,589 lab instruments, 135 blueprints, and verified customer outcomes
+
+### New in v1.3.0 (15 Deterministic Tools)
+
+- `calculate_fda_483_response_deadline` — Exact statutory 15 US federal business day Form 483 response deadline under 5 U.S.C. 6103 (skipping federal holidays), companion FAR/PAI/BPDR/classification clocks, and Day 1–15 CAPA war-room schedule
+- `calculate_usp_797_bud` — Deterministic USP `<797>` (2023 Cat 1–3) & FDA 503B Table D sterile compounding Beyond-Use Date calculator with 1,000-unit cutoff checks
+- `search_gxp_glossary` — 125 canonical GxP, FDA, GMP, sterile, validation, QMSR & 503B definitions tied to CFR, EU GMP, ICH & USP rules
