@@ -1,0 +1,12 @@
+# Smithery configuration for Seal GxP & FDA Regulatory Intelligence MCP Server
+runtime: "node"
+startCommand:
+  type: "stdio"
+  configSchema:
+    type: "object"
+    properties: {}
+  commandFunction: |-
+    () => ({
+      command: "node",
+      args: ["bin/seal-gxp-mcp.mjs"]
+    })
