@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.opvia/seal-gxp",
   "title": "Seal GxP, FDA & EU Regulatory Intelligence",
-  "description": "Free zero-auth MCP server (27 tools): FDA Purple Book, Class III PMA, Orange Book, Device Classification, 510(k), Drug Shortages, Guidance, 483s, QMSR, EU MDR, Annex 22 AI & Recalls.",
+  "description": "Free zero-auth MCP (27 tools): FDA 483, QMSR, 510(k), PMA, Orange/Purple Book, EU MDR & Annex 22.",
   "version": "1.7.0",
   "websiteUrl": "https://seal.run/agents",
   "repository": {
