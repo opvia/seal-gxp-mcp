@@ -1,19 +1,21 @@
-# Seal GxP, FDA & EU Regulatory Intelligence MCP Server (`v1.5.0`)
+# Seal GxP, FDA & EU Regulatory Intelligence MCP Server (`v1.6.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
 [![Seal GxP MCP & ChatGPT App](https://seal.run/api/badge?metric=mcp)](https://seal.run/agents)
+[![FDA Orange Book](https://seal.run/api/badge?metric=fda-orange-book)](https://seal.run/tools/fda-orange-book)
+[![FDA Device Codes](https://seal.run/api/badge?metric=fda-device-class)](https://seal.run/tools/fda-device-classification)
 [![FDA 510(k) Predicates](https://seal.run/api/badge?metric=fda-510k)](https://seal.run/tools/fda-510k-explorer)
 [![FDA Drug Shortages](https://seal.run/api/badge?metric=fda-shortages)](https://seal.run/tools/fda-drug-shortages)
 
-Free, public, zero-authentication **Model Context Protocol (MCP)** server and **ChatGPT App / MCP Apps UI** server for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams — backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` datasets hosted on **[Seal](https://seal.run/agents)**.
+Free, public, zero-authentication **Model Context Protocol (MCP)** server and **ChatGPT App / MCP Apps UI** server for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams, backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` datasets hosted on **[Seal](https://seal.run/agents)**.
 
 - **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp`
 - **Authentication:** None required (public, read-only, zero API key)
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
-- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **4,500+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-510k-explorer/code/qih.md`)
-- **All 43 free interactive GxP web tools:** [seal.run/tools](https://seal.run/tools)
+- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **4,800+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-orange-book.md`)
+- **All 45 free interactive GxP web tools:** [seal.run/tools](https://seal.run/tools)
 
 ---
 
@@ -46,10 +48,12 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP Tools (`v1.5.0` — 23 Deterministic Tools)
+## Available MCP Tools (`v1.6.0` - 25 Deterministic Tools)
 
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
+| `search_fda_orange_book` | 48,990 official FDA Orange Book approved drugs, 22,354 active patents, 2,408 exclusivities & 2026 to 2032 patent cliffs | [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
+| `lookup_fda_device_classification` | 7,106 official FDA medical device product codes across 19 specialty panels (`21 CFR 862-892`), Class I/II/III, 510(k) & QMSR exemptions | [FDA Device Classification](https://seal.run/tools/fda-device-classification) |
 | `search_fda_guidance_documents` | 1,851 active official FDA GxP guidances (CDER, CBER, CDRH, OCP, OCE, OII) with direct `fda.gov` & PDF links + open comment dockets | [FDA Guidance Library](https://seal.run/tools/fda-guidance) |
 | `search_fda_510k_clearances` | 9,389 official 2024–2026 FDA 510(k) clearances, 19 panel review-day medians (`142d` overall), Top 50 enriched product codes & live `api.fda.gov` search | [FDA 510(k) Explorer](https://seal.run/tools/fda-510k-explorer) |
 | `search_fda_drug_shortages` | 1,575 official openFDA Drug Shortage NDCs across 69 active shortages (52 sterile injectables) & Section 503B compounding eligibility | [FDA Drug Shortages](https://seal.run/tools/fda-drug-shortages) |
