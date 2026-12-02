@@ -1,8 +1,10 @@
-# Seal GxP, FDA & EU Regulatory Intelligence MCP Server (`v1.6.0`)
+# Seal GxP, FDA & EU Regulatory Intelligence MCP Server (`v1.7.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
 [![Seal GxP MCP & ChatGPT App](https://seal.run/api/badge?metric=mcp)](https://seal.run/agents)
+[![FDA Purple Book](https://seal.run/api/badge?metric=fda-purple-book)](https://seal.run/tools/fda-purple-book)
+[![FDA Class III PMAs](https://seal.run/api/badge?metric=fda-pma)](https://seal.run/tools/fda-pma-explorer)
 [![FDA Orange Book](https://seal.run/api/badge?metric=fda-orange-book)](https://seal.run/tools/fda-orange-book)
 [![FDA Device Codes](https://seal.run/api/badge?metric=fda-device-class)](https://seal.run/tools/fda-device-classification)
 [![FDA 510(k) Predicates](https://seal.run/api/badge?metric=fda-510k)](https://seal.run/tools/fda-510k-explorer)
@@ -14,8 +16,8 @@ Free, public, zero-authentication **Model Context Protocol (MCP)** server and **
 - **Authentication:** None required (public, read-only, zero API key)
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
-- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **4,800+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-orange-book.md`)
-- **All 45 free interactive GxP web tools:** [seal.run/tools](https://seal.run/tools)
+- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-purple-book.md`)
+- **All 47 free interactive GxP web tools:** [seal.run/tools](https://seal.run/tools)
 
 ---
 
@@ -48,10 +50,12 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP Tools (`v1.6.0` - 25 Deterministic Tools)
+## Available MCP Tools (`v1.7.0` - 27 Deterministic Tools)
 
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
+| `search_fda_purple_book` | 757 official FDA Purple Book licensed BLAs, 96 approved 351(k) biosimilars, 54 interchangeables, 22 reference biologic clusters & 12-year exclusivity dates | [FDA Purple Book Explorer](https://seal.run/tools/fda-purple-book) |
+| `search_fda_pma_approvals` | 57,592 official openFDA Class III PMA approvals & supplements, real review-day medians across all 7 tracks (303d original, 27d 30-Day Notice) & 19 panels | [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
 | `search_fda_orange_book` | 48,990 official FDA Orange Book approved drugs, 22,354 active patents, 2,408 exclusivities & 2026 to 2032 patent cliffs | [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
 | `lookup_fda_device_classification` | 7,106 official FDA medical device product codes across 19 specialty panels (`21 CFR 862-892`), Class I/II/III, 510(k) & QMSR exemptions | [FDA Device Classification](https://seal.run/tools/fda-device-classification) |
 | `search_fda_guidance_documents` | 1,851 active official FDA GxP guidances (CDER, CBER, CDRH, OCP, OCE, OII) with direct `fda.gov` & PDF links + open comment dockets | [FDA Guidance Library](https://seal.run/tools/fda-guidance) |
