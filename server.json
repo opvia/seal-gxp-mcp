@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.opvia/seal-gxp",
-  "title": "Seal GxP, FDA & EU Regulatory Intelligence",
-  "description": "Free zero-auth MCP (27 tools): FDA 483, QMSR, 510(k), PMA, Orange/Purple Book, EU MDR & Annex 22.",
-  "version": "1.7.0",
+  "title": "Seal GxP, FDA & Pharma Data Science MCP",
+  "description": "Free zero-auth MCP (35 tools): FDA CRLs, 483, MAUDE, DMF, CPV SPC, ELISA 4PL, Bioreactor & GxP AI.",
+  "version": "1.12.0",
   "websiteUrl": "https://seal.run/agents",
   "repository": {
     "url": "https://github.com/opvia/seal-gxp-mcp",

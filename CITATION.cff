@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Seal GxP & FDA Regulatory Intelligence MCP Server"
-message: "If you use this zero-auth FDA & GxP MCP server in workflows, agents, or benchmarks, please cite it as below."
+title: "Seal GxP, FDA & Pharma Data Science MCP Server"
+message: "If you use this zero-auth FDA, GxP & Pharma Data Science MCP server in workflows, agents, or benchmarks, please cite it as below."
 type: software
 authors:
   - name: "Seal (Opvia Ltd.)"
@@ -8,13 +8,17 @@ authors:
 url: "https://seal.run/agents"
 repository-code: "https://github.com/opvia/seal-gxp-mcp"
 license: MIT
-version: "1.7.0"
-date-released: "2026-12-02"
+version: "1.12.0"
+date-released: "2026-12-04"
 keywords:
   - mcp
   - mcp-server
   - fda
+  - fda-crl
   - gxp
+  - pharma-data-science
+  - cpv
+  - bioprocess
   - pharma
   - biotech
   - medical-devices

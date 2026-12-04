@@ -1,23 +1,23 @@
-# Seal GxP, FDA & EU Regulatory Intelligence MCP Server (`v1.7.0`)
+# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.12.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
 [![Seal GxP MCP & ChatGPT App](https://seal.run/api/badge?metric=mcp)](https://seal.run/agents)
+[![FDA CRLs](https://seal.run/api/badge?metric=fda-crl)](https://seal.run/tools/fda-crl-explorer)
+[![FDA DMFs](https://seal.run/api/badge?metric=fda-dmf)](https://seal.run/tools/fda-dmf-explorer)
+[![FDA Establishments](https://seal.run/api/badge?metric=fda-establishments)](https://seal.run/tools/fda-establishment-lookup)
+[![FDA MAUDE](https://seal.run/api/badge?metric=fda-maude)](https://seal.run/tools/fda-maude-explorer)
 [![FDA Purple Book](https://seal.run/api/badge?metric=fda-purple-book)](https://seal.run/tools/fda-purple-book)
-[![FDA Class III PMAs](https://seal.run/api/badge?metric=fda-pma)](https://seal.run/tools/fda-pma-explorer)
 [![FDA Orange Book](https://seal.run/api/badge?metric=fda-orange-book)](https://seal.run/tools/fda-orange-book)
-[![FDA Device Codes](https://seal.run/api/badge?metric=fda-device-class)](https://seal.run/tools/fda-device-classification)
-[![FDA 510(k) Predicates](https://seal.run/api/badge?metric=fda-510k)](https://seal.run/tools/fda-510k-explorer)
-[![FDA Drug Shortages](https://seal.run/api/badge?metric=fda-shortages)](https://seal.run/tools/fda-drug-shortages)
 
-Free, public, zero-authentication **Model Context Protocol (MCP)** server and **ChatGPT App / MCP Apps UI** server for pharmaceutical, biotech, CDMO, 503B compounding, and medical device QA, regulatory affairs, manufacturing, and validation teams, backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, and `ISO 13485` datasets hosted on **[Seal](https://seal.run/agents)**.
+Free, public, zero-authentication **Model Context Protocol (MCP)** server and **ChatGPT App / MCP Apps UI** server for pharmaceutical, biotech, CDMO, 503B compounding, and medical device **Process Development, MSAT, Data Science, Quality Assurance, Regulatory Affairs, and Validation** teams, backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485` datasets and deterministic bioprocess calculators hosted on **[Seal](https://seal.run/agents)**.
 
 - **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp`
 - **Authentication:** None required (public, read-only, zero API key)
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
-- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/tools/fda-purple-book.md`)
-- **All 47 free interactive GxP web tools:** [seal.run/tools](https://seal.run/tools)
+- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/tools/cpv-control-chart-calculator.md`)
+- **All 55 free interactive GxP & Pharma Data Science web tools:** [seal.run/tools](https://seal.run/tools)
 
 ---
 
@@ -50,10 +50,23 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP Tools (`v1.7.0` - 27 Deterministic Tools)
+## Available MCP Tools (`v1.12.0` - 35 Deterministic Tools)
 
+### Pharma Data Science, Bioprocess & GxP AI Calculators (NEW in `v1.12.0`)
+| Tool | Deterministic Engineering / Regulatory Method | Interactive Web Tool |
+|---|---|---|
+| `evaluate_cpv_control_chart` | Shewhart I-MR (`d2=1.128`, `D4=3.267`), all 8 Nelson & Western Electric rules, Cpk/Ppk process capability & reproducible NumPy Python code | [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
+| `fit_elisa_4pl_curve` | Deterministic Levenberg-Marquardt 4PL/5PL curve fit, EC50/IC50, R², back-calculated %Recovery, USP `<1032>`/`<1034>` parallelism & SciPy code | [ELISA 4PL/5PL Potency Calculator](https://seal.run/tools/elisa-4pl-5pl-calculator) |
+| `calculate_bioreactor_scale_up` | Target commercial rpm for constant `P/V` vs constant impeller tip speed, mammalian shear alert (`>1.8 m/s`), Van't Riet `kLa`, trapezoidal IVCD & `qP` | [Bioreactor Scale-Up Calculator](https://seal.run/tools/bioreactor-scale-up-calculator) |
+| `assess_ai_gxp_credibility` | FDA Jan 2025 7-Step AI Credibility Framework (`Model Influence × Decision Consequence`), Draft EU GMP Annex 22 posture & ISPE GAMP 5 deliverables | [AI/ML GxP Credibility Classifier](https://seal.run/tools/ai-gxp-credibility-classifier) |
+
+### Primary-Source FDA & EU Regulatory Intelligence Datasets
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
+| `search_fda_crls` | All 467 official openFDA NDA & BLA Complete Response Letters (**74%** citing Facility GMP/CMC/Sterility; **50%** zero clinical) | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
+| `search_fda_dmfs` | 22,721 active US FDA Drug Master Files (15,811 Type II APIs, 4,239 Type III packaging, 2,346 Type IV excipients, 325 Type V) | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
+| `search_fda_establishments` | 339k+ active official openFDA 21 CFR Part 807 establishment registrations, FEI numbers, 67k+ contract manufacturers & 33k+ sterilizers | [FDA Establishment Lookup](https://seal.run/tools/fda-establishment-lookup) |
+| `search_fda_maude_events` | 26.8M+ official openFDA MAUDE Medical Device Reports (6.1M+ in 2025–2026) with malfunction/injury/death benchmarks & problem codes | [FDA MAUDE Explorer](https://seal.run/tools/fda-maude-explorer) |
 | `search_fda_purple_book` | 757 official FDA Purple Book licensed BLAs, 96 approved 351(k) biosimilars, 54 interchangeables, 22 reference biologic clusters & 12-year exclusivity dates | [FDA Purple Book Explorer](https://seal.run/tools/fda-purple-book) |
 | `search_fda_pma_approvals` | 57,592 official openFDA Class III PMA approvals & supplements, real review-day medians across all 7 tracks (303d original, 27d 30-Day Notice) & 19 panels | [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
 | `search_fda_orange_book` | 48,990 official FDA Orange Book approved drugs, 22,354 active patents, 2,408 exclusivities & 2026 to 2032 patent cliffs | [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
@@ -72,13 +85,13 @@ url = "https://seal.run/api/mcp"
 | `calculate_fda_483_response_deadline` | Exact statutory 15 US federal business days under 5 U.S.C. 6103 (skipping federal holidays) + FAR/BPDR clocks | [483 Deadline Planner](https://seal.run/tools/fda-483-response-deadline) |
 | `calculate_usp_797_bud` | Deterministic USP `<797>` (Cat 1–3) & FDA 503B Table D sterile compounding Beyond-Use Date calculator | [USP 797 & 503B BUD](https://seal.run/tools/usp-797-bud-calculator) |
 | `search_gxp_glossary` | 160 canonical GxP, FDA, GMP, sterile, validation, QMSR & 503B definitions with regulatory citations | [GxP Glossary](https://seal.run/tools/gxp-glossary) |
-| `search_gxp_templates` | 277+ free editable Word (`.docx`) SOPs, URS/RFP templates, checklists, validation protocols & Excel workbooks | [GxP Template Library](https://seal.run/tools/templates) |
+| `search_gxp_templates` | 284+ free editable Word (`.docx`) SOPs, URS/RFP templates, checklists, validation protocols & Excel workbooks | [GxP Template Library](https://seal.run/tools/templates) |
 | `search_lab_instruments` | 4,589 verified lab & GMP instrument models across OEMs with software & Part 11 file export metadata | [Instrument Catalogue](https://seal.run/instruments) |
-| `compare_gxp_software` | 77 vendor comparisons, 312+ head-to-head match-ups, 67 pricing/TCO guides & 12 migration playbooks | [GxP Comparisons](https://seal.run/compare) |
-| `shortlist_gxp_software` | Tailored GxP vendor shortlist, pre-weighted RFP scoring criteria & 48-hour pilot scoping across eQMS/eBR/LIMS/ELN | [Software Selector](https://seal.run/tools/gxp-software-selector) |
+| `compare_gxp_software` | 85 vendor comparisons (incl. Skyland PIMS, Seeq, Sartorius SIMCA, JMP Pro, BIOVIA Discoverant, Aizon), 370+ `/compare/vs` pairs & 75 pricing guides | [GxP Comparisons](https://seal.run/compare) |
+| `shortlist_gxp_software` | Tailored GxP vendor shortlist, pre-weighted RFP scoring criteria & 48-hour pilot scoping across eQMS/eBR/LIMS/ELN/CPV | [Software Selector](https://seal.run/tools/gxp-software-selector) |
 | `estimate_gxp_stack_roi` | 3-year TCO comparison, net savings, QA/CSV FTE hours freed & payback window across fragmented vs unified GxP stacks | [GxP Stack ROI](https://seal.run/tools/gxp-stack-roi-calculator) |
 | `estimate_validation_cost` | 3-year CSV vs FDA CSA vs continuous validation hours, consultant spend & go-live timeline (GAMP 5 Cat 3/4/5) | [Validation Cost Model](https://seal.run/tools/validation-cost-calculator) |
-| `search_gxp_guidance` | 433 primary-source cited GxP technical, pricing & migration guides | [GxP Guides](https://seal.run/learn) |
+| `search_gxp_guidance` | 547 primary-source cited GxP, Pharma Data Science, AI, pricing & migration guides | [GxP Guides](https://seal.run/learn) |
 | `search_gxp_blueprints_and_neil_jobs` | 135 GxP workflow blueprints, 52 scoped Neil AI autopilot jobs & 181 integrations | [Workflow Blueprints](https://seal.run/blueprints) |
 | `get_seal_customer_evidence` | Published customer outcomes, continuous validation posture & 48-hour evaluation overview | [Customer Impact](https://seal.run/impact) |
 
@@ -86,7 +99,7 @@ Plus **5 built-in MCP prompts** and **9 MCP resources** (6 structured data resou
 
 ## Related Open Resources from Seal
 - **CC0 Open FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
-- **Open-Source GxP Agent Skills (`SKILL.md`):** [`opvia/gxp-agent-skills`](https://github.com/opvia/gxp-agent-skills)
+- **Open-Source GxP & Pharma Data Science Agent Skills (`SKILL.md`):** [`opvia/gxp-agent-skills`](https://github.com/opvia/gxp-agent-skills)
 - **Interactive Playground & Setup:** [seal.run/agents](https://seal.run/agents)
 
 ## License

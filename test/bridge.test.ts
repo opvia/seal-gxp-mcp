@@ -57,6 +57,6 @@ describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
 		const toolsJson = (await toolsRes.json()) as {
 			result?: { tools?: unknown[] };
 		};
-		assert.ok((toolsJson.result?.tools?.length ?? 0) >= 12);
+		assert.ok((toolsJson.result?.tools?.length ?? 0) >= 35);
 	});
 });
