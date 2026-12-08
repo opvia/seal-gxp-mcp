@@ -1,6 +1,6 @@
 {
   "name": "@seal-run/gxp-mcp",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "mcpName": "io.github.opvia/seal-gxp",
   "description": "Free zero-auth MCP server (35 tools) for FDA CRLs, 26.8M MAUDE, 339k FEIs, 22.7k DMFs, Form 483, QMSR, 510(k), PMA, Orange/Purple Book, plus Pharma Data Science & AI calculators (CPV I-MR/Nelson, ELISA 4PL/5PL, Bioreactor Scale-Up, FDA 7-Step AI Credibility).",
   "license": "MIT",

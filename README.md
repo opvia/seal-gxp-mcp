@@ -1,4 +1,4 @@
-# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.12.0`)
+# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.13.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -50,9 +50,9 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP Tools (`v1.12.0` - 35 Deterministic Tools)
+## Available MCP Tools (`v1.13.0` - 35 Deterministic Tools)
 
-### Pharma Data Science, Bioprocess & GxP AI Calculators (NEW in `v1.12.0`)
+### Pharma Data Science, Bioprocess & GxP AI Calculators (NEW in `v1.13.0`)
 | Tool | Deterministic Engineering / Regulatory Method | Interactive Web Tool |
 |---|---|---|
 | `evaluate_cpv_control_chart` | Shewhart I-MR (`d2=1.128`, `D4=3.267`), all 8 Nelson & Western Electric rules, Cpk/Ppk process capability & reproducible NumPy Python code | [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
@@ -63,7 +63,7 @@ url = "https://seal.run/api/mcp"
 ### Primary-Source FDA & EU Regulatory Intelligence Datasets
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
-| `search_fda_crls` | All 467 official openFDA NDA & BLA Complete Response Letters (**74%** citing Facility GMP/CMC/Sterility; **50%** zero clinical) | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
+| `search_eu_uk_gmp_inspections` (89 active EMA EudraGMDP & UK MHRA GMP non-compliance reports, 1,724 UK MHRA sites, 11,501 clause citations) · `search_fda_crls` | All 467 official openFDA NDA & BLA Complete Response Letters (**74%** citing Facility GMP/CMC/Sterility; **50%** zero clinical) | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
 | `search_fda_dmfs` | 22,721 active US FDA Drug Master Files (15,811 Type II APIs, 4,239 Type III packaging, 2,346 Type IV excipients, 325 Type V) | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
 | `search_fda_establishments` | 339k+ active official openFDA 21 CFR Part 807 establishment registrations, FEI numbers, 67k+ contract manufacturers & 33k+ sterilizers | [FDA Establishment Lookup](https://seal.run/tools/fda-establishment-lookup) |
 | `search_fda_maude_events` | 26.8M+ official openFDA MAUDE Medical Device Reports (6.1M+ in 2025–2026) with malfunction/injury/death benchmarks & problem codes | [FDA MAUDE Explorer](https://seal.run/tools/fda-maude-explorer) |
