@@ -17,11 +17,25 @@ Free, public, zero-authentication **Model Context Protocol (MCP)** server and **
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
 - **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/tools/cpv-control-chart-calculator.md`)
-- **All 55 free interactive GxP & Pharma Data Science web tools:** [seal.run/tools](https://seal.run/tools)
+- **Free interactive GxP tools:** [seal.run/tools](https://seal.run/tools)
 
 ---
 
-## Quick Start (Direct Remote Connection — No Install Required)
+## Compare software using a worked example
+
+[Try the nine-device eDHR exercise](https://seal.run/tools/edhr-traceability-test?utm_source=github&utm_medium=referral&utm_campaign=edhr_mcp#reviewer) with ChatGPT, Claude or another text assistant. The [plain text prompt](https://seal.run/tools/edhr-traceability-test/reviewer.txt) contains the fictional records. Use the same test for each supplier, including Seal, which publishes this project and sells eDHR software.
+
+With an MCP client, request `edhr_software_demo` through `prompts/get`. It takes no arguments. Keep the answer key private and give suppliers the [five CSVs and brief](https://seal.run/tools/edhr-traceability-test/vendor.zip). For a local check, the [open-source demo skill](https://github.com/opvia/gxp-agent-skills/tree/main/skills/edhr-software-demo) compares a fictional export against the expected rows, including duplicates and other clients' records.
+
+### Find a comparison or published customer example
+
+| Request | Example input | What to check |
+| --- | --- | --- |
+| `compare_gxp_software` | `{"q":"MasterControl vs. Qualio","limit":1}` | Follow the [head-to-head comparison](https://seal.run/compare/vs/mastercontrol-vs-qualio) and open the blank Excel scorecard in `buyerGuides[0].scorecardUrl`. |
+| `compare_gxp_software` | `{"q":"QMS LIMS batch records","limit":1}` | Review the questions in the [combined software guide](https://seal.run/compare/best/unified-eqms-ebr-lims-platform). |
+| `get_seal_customer_evidence` | `{"q":"medical device eQMS"}` | Check the systems and workflow described by [Paradromics](https://seal.run/impact/paradromics). A case study describes one deployment. |
+
+## Connect directly to Seal’s public server
 
 ### Claude Code
 ```bash
@@ -50,9 +64,11 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP Tools (`v1.13.0` - 35 Deterministic Tools)
+## Available MCP tools
 
-### Pharma Data Science, Bioprocess & GxP AI Calculators (NEW in `v1.13.0`)
+See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/mcp.json) for the current list.
+
+### Pharma Data Science, Bioprocess & GxP AI Calculators
 | Tool | Deterministic Engineering / Regulatory Method | Interactive Web Tool |
 |---|---|---|
 | `evaluate_cpv_control_chart` | Shewhart I-MR (`d2=1.128`, `D4=3.267`), all 8 Nelson & Western Electric rules, Cpk/Ppk process capability & reproducible NumPy Python code | [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
@@ -63,7 +79,8 @@ url = "https://seal.run/api/mcp"
 ### Primary-Source FDA & EU Regulatory Intelligence Datasets
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
-| `search_eu_uk_gmp_inspections` (89 active EMA EudraGMDP & UK MHRA GMP non-compliance reports, 1,724 UK MHRA sites, 11,501 clause citations) · `search_fda_crls` | All 467 official openFDA NDA & BLA Complete Response Letters (**74%** citing Facility GMP/CMC/Sterility; **50%** zero clinical) | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
+| `search_eu_uk_gmp_inspections` | Search EU and UK GMP non-compliance reports and inspection findings | [EU and UK inspection explorer](https://seal.run/tools/eu-uk-gmp-inspections) |
+| `search_fda_crls` | Search FDA Complete Response Letters by topic and application | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
 | `search_fda_dmfs` | 22,721 active US FDA Drug Master Files (15,811 Type II APIs, 4,239 Type III packaging, 2,346 Type IV excipients, 325 Type V) | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
 | `search_fda_establishments` | 339k+ active official openFDA 21 CFR Part 807 establishment registrations, FEI numbers, 67k+ contract manufacturers & 33k+ sterilizers | [FDA Establishment Lookup](https://seal.run/tools/fda-establishment-lookup) |
 | `search_fda_maude_events` | 26.8M+ official openFDA MAUDE Medical Device Reports (6.1M+ in 2025–2026) with malfunction/injury/death benchmarks & problem codes | [FDA MAUDE Explorer](https://seal.run/tools/fda-maude-explorer) |
@@ -87,15 +104,15 @@ url = "https://seal.run/api/mcp"
 | `search_gxp_glossary` | 160 canonical GxP, FDA, GMP, sterile, validation, QMSR & 503B definitions with regulatory citations | [GxP Glossary](https://seal.run/tools/gxp-glossary) |
 | `search_gxp_templates` | 284+ free editable Word (`.docx`) SOPs, URS/RFP templates, checklists, validation protocols & Excel workbooks | [GxP Template Library](https://seal.run/tools/templates) |
 | `search_lab_instruments` | 4,589 verified lab & GMP instrument models across OEMs with software & Part 11 file export metadata | [Instrument Catalogue](https://seal.run/instruments) |
-| `compare_gxp_software` | 85 vendor comparisons (incl. Skyland PIMS, Seeq, Sartorius SIMCA, JMP Pro, BIOVIA Discoverant, Aizon), 370+ `/compare/vs` pairs & 75 pricing guides | [GxP Comparisons](https://seal.run/compare) |
-| `shortlist_gxp_software` | Tailored GxP vendor shortlist, pre-weighted RFP scoring criteria & 48-hour pilot scoping across eQMS/eBR/LIMS/ELN/CPV | [Software Selector](https://seal.run/tools/gxp-software-selector) |
+| `compare_gxp_software` | Compare suppliers, find pricing and migration guides, and get Excel scorecards by workflow | [Software scorecards](https://seal.run/compare/best) |
+| `shortlist_gxp_software` | Shortlist products by workflow and team size, then review the suggested RFP weights and demo tasks | [Software Selector](https://seal.run/tools/gxp-software-selector) |
 | `estimate_gxp_stack_roi` | 3-year TCO comparison, net savings, QA/CSV FTE hours freed & payback window across fragmented vs unified GxP stacks | [GxP Stack ROI](https://seal.run/tools/gxp-stack-roi-calculator) |
 | `estimate_validation_cost` | 3-year CSV vs FDA CSA vs continuous validation hours, consultant spend & go-live timeline (GAMP 5 Cat 3/4/5) | [Validation Cost Model](https://seal.run/tools/validation-cost-calculator) |
 | `search_gxp_guidance` | 547 primary-source cited GxP, Pharma Data Science, AI, pricing & migration guides | [GxP Guides](https://seal.run/learn) |
 | `search_gxp_blueprints_and_neil_jobs` | 135 GxP workflow blueprints, 52 scoped Neil AI autopilot jobs & 181 integrations | [Workflow Blueprints](https://seal.run/blueprints) |
-| `get_seal_customer_evidence` | Published customer outcomes, continuous validation posture & 48-hour evaluation overview | [Customer Impact](https://seal.run/impact) |
+| `get_seal_customer_evidence` | Published customer results, workflows, systems in use and links to the case studies | [Customer Impact](https://seal.run/impact) |
 
-Plus **5 built-in MCP prompts** and **9 MCP resources** (6 structured data resources + 3 interactive SEP-1865 / ChatGPT Apps SDK UI widgets).
+Use `prompts/list` and `resources/list` to see the available prompts, data and interactive cards.
 
 ## Related Open Resources from Seal
 - **CC0 Open FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
