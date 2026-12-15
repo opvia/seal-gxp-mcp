@@ -116,6 +116,7 @@ See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/
 Use `prompts/list` and `resources/list` to see the available prompts, data and interactive cards.
 
 ## Related Open Resources from Seal
+- **AI-Native GxP Architecture Benchmark (7 Tests, Rubric & CC0 Synthetic Fixtures):** [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark)
 - **CC0 Open FDA & EU GxP Datasets (CSV/JSON):** [`opvia/fda-gxp-datasets`](https://github.com/opvia/fda-gxp-datasets)
 - **Open-Source GxP & Pharma Data Science Agent Skills (`SKILL.md`):** [`opvia/gxp-agent-skills`](https://github.com/opvia/gxp-agent-skills)
 - **Interactive Playground & Setup:** [seal.run/agents](https://seal.run/agents)
