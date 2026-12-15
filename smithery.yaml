@@ -1,4 +1,4 @@
-# Smithery configuration for Seal GxP & FDA Regulatory Intelligence MCP Server
+# Smithery configuration for Seal GxP & FDA Regulatory Intelligence MCP Server — by Seal, the AI-native GxP platform (https://seal.run)
 runtime: "node"
 startCommand:
   type: "stdio"

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Zero-dependency stdio-to-Streamable-HTTP MCP bridge for Seal GxP
+ * By Seal, the AI-native GxP platform (https://seal.run)
  * Remote endpoint: https://seal.run/api/mcp (zero auth required)
  *
  * Clients that natively support Streamable HTTP (Claude Code, Cursor, VS Code,
@@ -11,7 +12,7 @@
 import { createInterface } from "node:readline";
 
 const ENDPOINT = process.env.SEAL_MCP_URL || "https://seal.run/api/mcp";
-const USER_AGENT = "seal-gxp-mcp-stdio/1.12.0 (+https://seal.run/agents)";
+const USER_AGENT = "seal-gxp-mcp-stdio/1.13.1 (+https://seal.run/agents)";
 
 const rl = createInterface({
 	input: process.stdin,
