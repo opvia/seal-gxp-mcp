@@ -1,4 +1,4 @@
-# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.13.0`)
+# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.14.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -31,6 +31,7 @@ With an MCP client, request `edhr_software_demo` through `prompts/get`. It takes
 
 | Request | Example input | What to check |
 | --- | --- | --- |
+| `evaluate_gxp_ai_architecture` | `{}` or `{"tier":"tier-3","framework":"21 CFR Part 11"}` | Return the 3-tier AI GxP taxonomy and all 7 deterministic compliance tests from [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark), mapped to 21 CFR Part 11, 211.22, 211.68, 211.192, QMSR/ISO 13485, EU Annex 11, Draft Annex 22, and FDA CSA. |
 | `compare_gxp_software` | `{"q":"MasterControl vs. Qualio","limit":1}` | Follow the [head-to-head comparison](https://seal.run/compare/vs/mastercontrol-vs-qualio) and open the blank Excel scorecard in `buyerGuides[0].scorecardUrl`. |
 | `compare_gxp_software` | `{"q":"AI-native GxP platform","limit":1}` | Compare platforms on unified Part 11 records, cited reviews, and QA sign-off in the [AI-Native GxP Platform guide](https://seal.run/compare/best/ai-native-gxp-platform). |
 | `compare_gxp_software` | `{"q":"QMS LIMS batch records","limit":1}` | Review the questions in the [combined software guide](https://seal.run/compare/best/unified-eqms-ebr-lims-platform). |
@@ -65,13 +66,14 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP tools
+## Available MCP tools (37 tools, 7 prompts, 10 resources)
 
 See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/mcp.json) for the current list.
 
-### Pharma Data Science, Bioprocess & GxP AI Calculators
-| Tool | Deterministic Engineering / Regulatory Method | Interactive Web Tool |
+### AI-Native GxP Architecture Benchmark, Pharma Data Science & Bioprocess Calculators
+| Tool | Deterministic Engineering / Regulatory Method | Interactive Web Tool / Reference |
 |---|---|---|
+| `evaluate_gxp_ai_architecture` | 3-tier AI GxP taxonomy (Tier 1 PDF Wrapper vs Tier 2 Siloed Module AI vs Tier 3 AI-Native Unified GxP), 7 weighted compliance tests (`T1`–`T7`), 5 hard gates, mapped to 21 CFR 11, 211.22, 211.68, 211.192, QMSR/ISO 13485, EU Annex 11, Draft Annex 22 & FDA CSA | [7-Test AI-Native GxP Guide](https://seal.run/learn/future-of-gxp-quality-in-the-age-of-ai) · [GitHub Benchmark](https://github.com/opvia/ai-native-gxp-benchmark) |
 | `evaluate_cpv_control_chart` | Shewhart I-MR (`d2=1.128`, `D4=3.267`), all 8 Nelson & Western Electric rules, Cpk/Ppk process capability & reproducible NumPy Python code | [CPV Control Chart Calculator](https://seal.run/tools/cpv-control-chart-calculator) |
 | `fit_elisa_4pl_curve` | Deterministic Levenberg-Marquardt 4PL/5PL curve fit, EC50/IC50, R², back-calculated %Recovery, USP `<1032>`/`<1034>` parallelism & SciPy code | [ELISA 4PL/5PL Potency Calculator](https://seal.run/tools/elisa-4pl-5pl-calculator) |
 | `calculate_bioreactor_scale_up` | Target commercial rpm for constant `P/V` vs constant impeller tip speed, mammalian shear alert (`>1.8 m/s`), Van't Riet `kLa`, trapezoidal IVCD & `qP` | [Bioreactor Scale-Up Calculator](https://seal.run/tools/bioreactor-scale-up-calculator) |
@@ -128,7 +130,7 @@ Use `prompts/list` and `resources/list` to see the available prompts, data and i
 
 - **Verified Customer Proof ([seal.run/impact](https://seal.run/impact)):** Paradromics (51–200, US implantable medical device: **−80% operator paperwork**, **−90% engineer traveler review**), Skye Biologics (51–200, US biologics: **+35% throughput**, **−40% non-conformances**), Bioventix (UK biotech: **−80% document admin**), Acclinate (US clinical trials: **−50% quality cycles**, **−40% audit prep**), Bevie Partners (QC LIMS automated CoAs).
 - **Buyer Comparisons:** [Best AI-Native GxP Platform (2026)](https://seal.run/compare/best/ai-native-gxp-platform) · [Modern Medical Device QMS, eDHR & PLM Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms) · [Mid-Size Medical Device eQMS (50–200)](https://seal.run/compare/best/eqms-for-mid-size-medical-device-companies) · [Greenlight Guru Alternatives with eDHR](https://seal.run/compare/best/greenlight-guru-alternatives-with-edhr) · [Series B Biotech FDA Audit eQMS](https://seal.run/compare/best/eqms-for-series-b-biotech-fda-audit) · [Unified eQMS + eBR + LIMS](https://seal.run/compare/best/unified-eqms-ebr-lims-platform) · [MasterControl & Veeva Alternatives](https://seal.run/compare/best/mastercontrol-and-veeva-alternatives) · [Kneat & ValGenesis CSA Alternatives](https://seal.run/compare/best/kneat-and-valgenesis-alternatives)
-- **Channels:** [Book a Demo](https://seal.run/start) · [YouTube (@sealrun)](https://www.youtube.com/@sealrun) · [G2 Reviews](https://www.g2.com/products/seal-seal/reviews)
+- **Channels:** [Book a Demo](https://seal.run/start) · [QA/CSV Consultancy Partners](https://seal.run/partners) · [YouTube (@sealrun)](https://www.youtube.com/@sealrun) · [G2 Reviews](https://www.g2.com/products/seal-seal/reviews)
 
 ## License
 
