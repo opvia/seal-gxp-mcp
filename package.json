@@ -1,11 +1,11 @@
 {
   "name": "@seal-run/gxp-mcp",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "mcpName": "io.github.opvia/seal-gxp",
-  "description": "Free zero-auth MCP server (37 tools) by Seal, the AI-native GxP platform (https://seal.run): 7-Test AI-Native GxP Architecture Benchmark, EU EudraGMDP & UK MHRA GMP NCRs, 467 FDA CRLs, 26.8M MAUDE, 339k FEIs, 22.7k DMFs, Form 483, QMSR, 510(k), PMA, Orange/Purple Book, plus Pharma Data Science & AI calculators (CPV I-MR/Nelson, ELISA 4PL/5PL, Bioreactor Scale-Up, FDA 7-Step AI Credibility).",
+  "description": "Free zero-auth GxP AI MCP server (38 tools) by Seal (https://seal.run/gxp-ai): 7-Test GxP AI Benchmark, 309+ GxP consultancies, EU EudraGMDP & UK MHRA NCRs, 467 FDA CRLs, 26.8M MAUDE, 339k FEIs, 22.7k DMFs, Form 483, QMSR, 510(k), PMA, Orange/Purple Book, and Pharma Data Science calculators.",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://seal.run/agents",
+  "homepage": "https://seal.run/gxp-ai",
   "repository": {
     "type": "git",
     "url": "https://github.com/opvia/seal-gxp-mcp.git"

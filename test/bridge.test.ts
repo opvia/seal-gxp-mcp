@@ -39,7 +39,7 @@ describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
 			result?: { serverInfo?: { name?: string; version?: string } };
 		};
 		assert.equal(initJson.result?.serverInfo?.name, "seal-gxp");
-		assert.equal(initJson.result?.serverInfo?.version, "1.14.0");
+		assert.equal(initJson.result?.serverInfo?.version, "1.15.0");
 
 		const toolsRes = await fetch("https://seal.run/api/mcp", {
 			method: "POST",
@@ -58,10 +58,15 @@ describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
 		const toolsJson = (await toolsRes.json()) as {
 			result?: { tools?: { name?: string }[] };
 		};
-		assert.ok((toolsJson.result?.tools?.length ?? 0) >= 37);
+		assert.ok((toolsJson.result?.tools?.length ?? 0) >= 38);
 		assert.ok(
 			toolsJson.result?.tools?.some(
 				(t) => t.name === "evaluate_gxp_ai_architecture",
+			),
+		);
+		assert.ok(
+			toolsJson.result?.tools?.some(
+				(t) => t.name === "search_gxp_consultants",
 			),
 		);
 	});

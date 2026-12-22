@@ -1,4 +1,4 @@
-# Seal GxP, FDA & Pharma Data Science MCP Server (`v1.14.0`)
+# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.15.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -12,11 +12,14 @@
 
 Free, public, zero-authentication **Model Context Protocol (MCP)** server and **ChatGPT App / MCP Apps UI** server for pharmaceutical, biotech, CDMO, 503B compounding, and medical device **Process Development, MSAT, Data Science, Quality Assurance, Regulatory Affairs, and Validation** teams, backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485` datasets and deterministic bioprocess calculators hosted by **[Seal](https://seal.run)**, the **AI-native GxP platform** ([MCP & AI Agents](https://seal.run/agents)).
 
-- **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp`
+- **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp` (alias: `https://seal.run/mcp`)
 - **Authentication:** None required (public, read-only, zero API key)
+- **MCP Server Card (SEP-1649):** `https://seal.run/.well-known/mcp/server-card.json`
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
+- **A2A Agent Card:** `https://seal.run/.well-known/agent-card.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
-- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/tools/cpv-control-chart-calculator.md`)
+- **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to any of **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/gxp-ai.md`, `https://seal.run/tools/cpv-control-chart-calculator.md`)
+- **GxP AI platform hub:** [seal.run/gxp-ai](https://seal.run/gxp-ai)
 - **Free interactive GxP tools:** [seal.run/tools](https://seal.run/tools)
 
 ---
@@ -66,7 +69,7 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP tools (37 tools, 7 prompts, 10 resources)
+## Available MCP tools (38 tools, 7 prompts, 10 resources)
 
 See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/mcp.json) for the current list.
 
@@ -114,6 +117,7 @@ See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/
 | `search_gxp_guidance` | 547 primary-source cited GxP, Pharma Data Science, AI, pricing & migration guides | [GxP Guides](https://seal.run/learn) |
 | `search_gxp_blueprints_and_neil_jobs` | 135 GxP workflow blueprints, 52 scoped Neil AI autopilot jobs & 181 integrations | [Workflow Blueprints](https://seal.run/blueprints) |
 | `get_seal_customer_evidence` | Published customer results, workflows, systems in use and links to the case studies | [Customer Impact](https://seal.run/impact) |
+| `search_gxp_consultants` | Search 309+ verified GMP, QMSR and CSV/CSA validation consulting firms across 62 countries by service, authority, region or system | [GxP Consultants Directory](https://seal.run/consultants) |
 
 Use `prompts/list` and `resources/list` to see the available prompts, data and interactive cards.
 
@@ -126,7 +130,7 @@ Use `prompts/list` and `resources/list` to see the available prompts, data and i
 
 ## About Seal (`seal.run`) — Verified GMP Outcomes & Buyer Guides
 
-**[Seal](https://seal.run)** is an **AI-native GxP platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and continuous FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/neil)** human-in-the-loop AI (zero model training; BYO Azure OpenAI, Vertex AI or Bedrock). Teams can prove value on 3 to 5 redacted records in a **5-day GxP sprint under mutual NDA** ([Pricing](https://seal.run/pricing)).
+**[Seal](https://seal.run/gxp-ai)** is a **GxP AI platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and paperless FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/neil)** human-in-the-loop AI agents (zero model training; BYO Azure OpenAI, Vertex AI or Bedrock). Teams can run a **five-day Neil evaluation** on three to five redacted records under mutual NDA ([Pricing](https://seal.run/pricing)).
 
 - **Verified Customer Proof ([seal.run/impact](https://seal.run/impact)):** Paradromics (51–200, US implantable medical device: **−80% operator paperwork**, **−90% engineer traveler review**), Skye Biologics (51–200, US biologics: **+35% throughput**, **−40% non-conformances**), Bioventix (UK biotech: **−80% document admin**), Acclinate (US clinical trials: **−50% quality cycles**, **−40% audit prep**), Bevie Partners (QC LIMS automated CoAs).
 - **Buyer Comparisons:** [Best AI-Native GxP Platform (2026)](https://seal.run/compare/best/ai-native-gxp-platform) · [Modern Medical Device QMS, eDHR & PLM Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms) · [Mid-Size Medical Device eQMS (50–200)](https://seal.run/compare/best/eqms-for-mid-size-medical-device-companies) · [Greenlight Guru Alternatives with eDHR](https://seal.run/compare/best/greenlight-guru-alternatives-with-edhr) · [Series B Biotech FDA Audit eQMS](https://seal.run/compare/best/eqms-for-series-b-biotech-fda-audit) · [Unified eQMS + eBR + LIMS](https://seal.run/compare/best/unified-eqms-ebr-lims-platform) · [MasterControl & Veeva Alternatives](https://seal.run/compare/best/mastercontrol-and-veeva-alternatives) · [Kneat & ValGenesis CSA Alternatives](https://seal.run/compare/best/kneat-and-valgenesis-alternatives)
