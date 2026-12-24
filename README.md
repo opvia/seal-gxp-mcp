@@ -108,16 +108,16 @@ See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/
 | Tool | What it covers | Interactive Web Tool |
 |---|---|---|
 | `search_eu_uk_gmp_inspections` | Search EU and UK GMP non-compliance reports and inspection findings | [EU and UK inspection explorer](https://seal.run/tools/eu-uk-gmp-inspections) |
-| `search_fda_crls` | Search FDA Complete Response Letters by topic and application | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
+| `search_fda_crls` | Search openFDA's Complete Response Letters by sponsor, application number or deficiency | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
 | `search_fda_dmfs` | Search FDA's list of active Drug Master Files by drug substance or holder, with totals by DMF type | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
 | `search_fda_establishments` | Search openFDA device registration and listing records (21 CFR Part 807) by firm, FEI number, operation, country or state | [FDA Establishment Lookup](https://seal.run/tools/fda-establishment-lookup) |
-| `search_fda_maude_events` | Totals of openFDA MAUDE medical device reports by manufacturer, device or product code, split by event type, with the most common problems | [FDA MAUDE Explorer](https://seal.run/tools/fda-maude-explorer) |
+| `search_fda_maude_events` | Search openFDA MAUDE medical device report totals by manufacturer, device or product code | [FDA MAUDE Explorer](https://seal.run/tools/fda-maude-explorer) |
 | `search_fda_purple_book` | Search FDA Purple Book licensed biologics, biosimilars, interchangeable products and exclusivity dates | [FDA Purple Book Explorer](https://seal.run/tools/fda-purple-book) |
-| `search_fda_pma_approvals` | Search original FDA Class III PMA approvals since 2024 by applicant, device or panel, with median review days for each supplement type | [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
+| `search_fda_pma_approvals` | Search original FDA Class III PMA approvals since 2024 by applicant, device or panel | [FDA Class III PMA Explorer](https://seal.run/tools/fda-pma-explorer) |
 | `search_fda_orange_book` | Search FDA Orange Book drugs, patents and exclusivities, or patents by the year they expire | [FDA Orange Book Explorer](https://seal.run/tools/fda-orange-book) |
-| `lookup_fda_device_classification` | Look up FDA device product codes by name, class or specialty panel (21 CFR Parts 862 to 892), with the submission type and QMSR obligations | [FDA Device Classification](https://seal.run/tools/fda-device-classification) |
+| `lookup_fda_device_classification` | Look up FDA device product codes by name, class or specialty panel | [FDA Device Classification](https://seal.run/tools/fda-device-classification) |
 | `search_fda_guidance_documents` | Search FDA guidance documents by centre, status or topic, with `fda.gov` and PDF links and open comment periods | [FDA Guidance Library](https://seal.run/tools/fda-guidance) |
-| `search_fda_510k_clearances` | Search FDA 510(k) clearances from 2024 onwards by product code or applicant, or query `api.fda.gov` live | [FDA 510(k) Explorer](https://seal.run/tools/fda-510k-explorer) |
+| `search_fda_510k_clearances` | Search `api.fda.gov` for 510(k) clearances by device, product code, K-number or applicant (`live: true`), or see totals since 2024, which include De Novo grants | [FDA 510(k) Explorer](https://seal.run/tools/fda-510k-explorer) |
 | `search_fda_drug_shortages` | Search the openFDA drug shortage list by drug, manufacturer or therapeutic category | [FDA Drug Shortages](https://seal.run/tools/fda-drug-shortages) |
 | `classify_eu_mdr_device` | Suggests an EU MDR (2017/745) class from Annex VIII Rules 1–22 (including Rule 11 for software), with Article 52 conformity routes, PSUR cadence and a GSPR checklist | [EU MDR Classification](https://seal.run/tools/eu-mdr-classification) |
 | `check_eu_annex_11_22_readiness` | Checklist of controls for EU GMP Annex 11 and draft Annex 22 (AI), mapped to 21 CFR Part 11 and FDA CSA | [EU Annex 11 & 22 AI](https://seal.run/tools/eu-annex-11-22-readiness) |
