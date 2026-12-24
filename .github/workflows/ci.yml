@@ -35,12 +35,11 @@ jobs:
           node-version: ${{ matrix.node }}
           check-latest: true
 
-      - name: Test, running the bridge on Node.js
-        run: node --version && bun test
-        env:
-          BRIDGE_RUNTIME: node
-
-      - name: Repeat the bridge suite, to look for flaky tests
-        run: for i in $(seq 20); do bun test test/bridge.test.ts || exit 1; done
+      # Without the tests that would make the old bridge contact other hosts.
+      - name: The tests of #6 against the bridge from main, which should fail
+        run: |
+          node --version
+          sed -i -e 's/setDefaultTimeout(60_000)/setDefaultTimeout(40_000)/' -e 's/timeout: 20_000/timeout: 3_000/' test/bridge.test.ts
+          bun test test/bridge.test.ts -t '^(input|replies|cancellation|failures|protocol headers|shutdown|SEAL_MCP_URL may be) '
         env:
           BRIDGE_RUNTIME: node
