@@ -35,11 +35,10 @@ jobs:
           node-version: ${{ matrix.node }}
           check-latest: true
 
-      # Without the tests that would make the old bridge contact other hosts.
-      - name: The tests of #6 against the bridge from main, which should fail
+      - name: Six messages to the hosted server, through #6 and through main
         run: |
           node --version
-          sed -i -e 's/setDefaultTimeout(60_000)/setDefaultTimeout(40_000)/' -e 's/timeout: 20_000/timeout: 3_000/' test/bridge.test.ts
-          bun test test/bridge.test.ts -t '^(input|replies|cancellation|failures|protocol headers|shutdown|SEAL_MCP_URL may be) '
-        env:
-          BRIDGE_RUNTIME: node
+          node bin/seal-gxp-mcp.mjs < live-in.jsonl > after.jsonl && echo "#6 exits 0"
+          node bin/before.mjs < live-in.jsonl > before.jsonl && echo "main exits 0"
+          jq -c '{id, error, tools: (.result.tools? // [] | length), server: .result.serverInfo?.name, bytes: (tojson | length)}' after.jsonl
+          sort after.jsonl > a; sort before.jsonl > b; cmp a b && echo "the same answers, byte for byte"
