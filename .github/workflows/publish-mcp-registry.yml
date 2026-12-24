@@ -4,12 +4,54 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
 
 permissions: {}
 
 jobs:
+  # On a tag, these also fail unless the tag names the version in every manifest.
+  test:
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check that the tagged commit was merged to main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+
+      - name: Check server.json against the registry's current schema
+        run: |
+          set -euo pipefail
+          curl -sS --max-time 30 --json @server.json \
+            https://registry.modelcontextprotocol.io/v0.1/validate |
+            jq -e '., (.valid and .issues == [])'
+
+      # The registry accepts any URL, so ask the server what a client would get.
+      - name: Check that the advertised endpoint serves this version
+        run: |
+          set -euo pipefail
+          url=$(jq -er '.remotes[0].url' server.json)
+          version=$(jq -er '.version' server.json)
+          served=$(curl -fsS --max-time 30 "$url" \
+            -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"release-check","version":"1"}}}' |
+            jq -er '.result.serverInfo.version')
+          echo "server.json says $version; $url serves $served"
+          test "$served" = "$version"
+
   publish:
+    needs: [test, verify]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -18,7 +60,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -34,9 +76,6 @@ jobs:
           chmod +x mcp-publisher
           sudo mv mcp-publisher /usr/local/bin/mcp-publisher
           mcp-publisher --version
-
-      - name: Validate server.json
-        run: mcp-publisher validate
 
       - name: Authenticate via GitHub OIDC
         run: mcp-publisher login github-oidc
