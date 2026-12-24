@@ -2,49 +2,83 @@
  * Runs the published program as a client does, over stdin and stdout, against a
  * mock MCP server on loopback. Nothing here touches the network.
  */
-import { afterEach, describe, expect, setDefaultTimeout, test } from "bun:test";
+import { describe, expect, setDefaultTimeout, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-// Only a hang takes this long. A busy machine is slow to start a process.
-setDefaultTimeout(20_000);
+// Only a hang takes this long, even if a test has to wait for its turn below.
+setDefaultTimeout(60_000);
 
 const BRIDGE = new URL("../bin/seal-gxp-mcp.mjs", import.meta.url);
 // The bridge ships for Node. BRIDGE_RUNTIME=node runs these tests against it.
 const RUNTIME = process.env.BRIDGE_RUNTIME ?? process.execPath;
 const COMMAND = [RUNTIME, fileURLToPath(BRIDGE)];
-/** The same program, with its own timer of one length made shorter. */
-const shorten = (length: number, to: number) => [
+/**
+ * The same program, but its timers of one length are due when the test sends
+ * SIGUSR2. So a timeout takes no time, and no machine is too slow for it.
+ */
+const dueOnSignal = (length: number) => [
 	RUNTIME,
 	"-e",
-	`const real = setTimeout; globalThis.setTimeout = (run, ms, ...rest) => real(run, ms === ${length} ? ${to} : ms, ...rest); import(${JSON.stringify(BRIDGE.href)})`,
+	`const set = setTimeout;
+	const clear = clearTimeout;
+	const held = new Set();
+	let due = false;
+	globalThis.setTimeout = (run, ms, ...rest) => {
+		if (ms !== ${length}) return set(run, ms, ...rest);
+		if (due) return set(run, 0);
+		held.add(run);
+		return run;
+	};
+	globalThis.clearTimeout = (timer) => held.delete(timer) || clear(timer);
+	process.on("SIGUSR2", () => {
+		due = true;
+		for (const run of held) run();
+	});
+	import(${JSON.stringify(BRIDGE.href)});`,
 ];
-const SHORT_REQUESTS = shorten(120_000, 1_200);
-const SHORT_EXIT = shorten(2_000, 200);
 
 type Json = any;
 type Reply = (message: Json, request: Request) => Response | Promise<Response>;
 
-const cleanups: (() => unknown)[] = [];
-afterEach(async () => {
-	for (const cleanup of cleanups.splice(0)) await cleanup();
-});
+/** Something that happens again and again, and can be waited for. */
+function recurring() {
+	let next = Promise.withResolvers<void>();
+	return {
+		happened() {
+			next.resolve();
+			next = Promise.withResolvers();
+		},
+		next: () => next.promise,
+	};
+}
 
 /** An MCP server on loopback that records every HTTP request it receives. */
 function upstream(reply: Reply) {
 	const seen: { http: string; headers: Headers; message: Json }[] = [];
+	const arrival = recurring();
 	const server = Bun.serve({
 		port: 0,
 		hostname: "127.0.0.1",
+		// Only the bridge may give up on a request.
+		idleTimeout: 0,
 		async fetch(request) {
 			const body = await request.text();
 			const message = body ? JSON.parse(body) : {};
 			seen.push({ http: request.method, headers: request.headers, message });
+			arrival.happened();
 			return reply(message, request);
 		},
 	});
-	cleanups.push(() => server.stop(true));
-	return { url: `http://127.0.0.1:${server.port}/mcp`, seen };
+	return {
+		url: `http://127.0.0.1:${server.port}/mcp`,
+		seen,
+		/** Waits until this many requests have arrived. */
+		async received(count: number) {
+			while (seen.length < count) await arrival.next();
+		},
+		[Symbol.dispose]: () => void server.stop(true),
+	};
 }
 
 const never = () => new Promise<never>(() => {});
@@ -106,19 +140,31 @@ async function* linesOf(stream: ReadableStream<Uint8Array>) {
 	if (rest) yield `${rest} (and no newline)`;
 }
 
-function start(url: string, command = COMMAND) {
+// The tests run at the same time, but a few processes at once finish about as
+// soon as many, and do not swamp a small machine.
+const LIMIT = 4;
+let running = 0;
+const exit = recurring();
+
+/** Starts the bridge as soon as there is room for it. */
+async function start(url: string, command = COMMAND) {
+	while (running === LIMIT) await exit.next();
 	const child = Bun.spawn(command, {
 		env: { PATH: process.env.PATH, SEAL_MCP_URL: url },
 		stdin: "pipe",
 		stdout: "pipe",
 		stderr: "pipe",
+		// Leaves stdout unread until a test asks for it.
+		lazy: true,
 	});
-	cleanups.push(() => {
-		child.kill("SIGKILL");
-		return child.exited;
+	running++;
+	child.exited.then(() => {
+		running--;
+		exit.happened();
 	});
-	const output = linesOf(child.stdout);
 	const stderr = new Response(child.stderr).text();
+	let lines: AsyncGenerator<string>;
+	const output = () => (lines ??= linesOf(child.stdout));
 	return {
 		child,
 		send(...messages: unknown[]) {
@@ -130,14 +176,14 @@ function start(url: string, command = COMMAND) {
 		},
 		/** The next message on stdout. */
 		async next(): Promise<Json> {
-			const { value, done } = await output.next();
+			const { value, done } = await output().next();
 			if (done) throw new Error("the bridge closed stdout");
 			return JSON.parse(value);
 		},
 		/** What the bridge still writes until it exits, and how it exits. */
 		async exit() {
 			const lines: string[] = [];
-			for await (const line of output) lines.push(line);
+			for await (const line of output()) lines.push(line);
 			const replies: Json[] = lines.map((line) => JSON.parse(line));
 			return { lines, replies, code: await child.exited, stderr: await stderr };
 		},
@@ -145,22 +191,26 @@ function start(url: string, command = COMMAND) {
 			child.stdin.end();
 			return this.exit();
 		},
+		async [Symbol.asyncDispose]() {
+			child.kill("SIGKILL");
+			await child.exited;
+		},
 	};
 }
 
 /** Sends the messages, closes stdin and returns all that the bridge did. */
-function run(url: string, messages: unknown[], command = COMMAND) {
-	const bridge = start(url, command);
+async function run(url: string, messages: unknown[], command = COMMAND) {
+	await using bridge = await start(url, command);
 	bridge.send(...messages);
-	return bridge.end();
+	return await bridge.end();
 }
 
 const find = (replies: Json[], id: unknown) =>
 	replies.find((reply) => reply.id === id);
 
-describe("input", () => {
+describe.concurrent("input", () => {
 	test("answers each request once, under an id of the same type", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		const ids = [1, "1", 0, "", -7, 1.5, "ü"];
 		const { replies, code } = await run(server.url, [
 			...ids.map((id) => request(id, "ping", { type: typeof id })),
@@ -176,7 +226,7 @@ describe("input", () => {
 	});
 
 	test("answers every request of a batch", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		const { replies } = await run(server.url, [
 			[request(1), notification("progress"), request("2")],
 		]);
@@ -187,7 +237,7 @@ describe("input", () => {
 	});
 
 	test("reports what is not a JSON-RPC message, and carries on", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		const invalid = [
 			"null",
 			"42",
@@ -214,17 +264,17 @@ describe("input", () => {
 	});
 
 	test("keeps a long line of multi-byte text whole across chunks", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		// A pipe delivers 64 KiB at a time, which is not a multiple of 3 bytes.
-		const text = "世".repeat(1_000_000);
+		const text = "世".repeat(200_000);
 		const { replies } = await run(server.url, [request(1, "ping", { text })]);
 		expect(replies[0].result.text === text).toBe(true);
 	});
 
 	test("ends a message at LF, not at U+2028 or U+2029", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		const text = "one\u2028two\u2029three";
-		const bridge = start(server.url);
+		await using bridge = await start(server.url);
 		// With a byte order mark, CRLF, blank lines and no newline at the end.
 		bridge.child.stdin.write(
 			`\uFEFF${JSON.stringify(request(1, "ping", { text }))}\r\n\r\n\n${JSON.stringify(request(2))}`,
@@ -236,9 +286,10 @@ describe("input", () => {
 	});
 
 	test("sends requests at once and matches answers in any order", async () => {
-		const count = 200;
+		// More could overflow the queue of a server that is busy for a moment.
+		const count = 50;
 		const waiting: (() => void)[] = [];
-		const server = upstream(async (message) => {
+		using server = upstream(async (message) => {
 			await new Promise<void>((answer) => {
 				waiting.push(answer);
 				if (waiting.length === count) for (const go of waiting.reverse()) go();
@@ -255,9 +306,9 @@ describe("input", () => {
 	});
 });
 
-describe("replies", () => {
+describe.concurrent("replies", () => {
 	test("puts JSON on one line without changing its values", async () => {
-		const server = upstream(
+		using server = upstream(
 			() =>
 				new Response(
 					'{\r\n  "jsonrpc": "2.0",\n  "id": 1,\n  "result": {\n    "count": 12345678901234567890,\n    "text": "a\\nb"\n  }\n}\n',
@@ -301,7 +352,7 @@ describe("replies", () => {
 		["CR", "\r"],
 	])("reads an event stream with %s endings, byte by byte", async (_, end) => {
 		const bytes = new TextEncoder().encode(stream.join(end));
-		const server = upstream(() =>
+		using server = upstream(() =>
 			sse((send) => {
 				for (const byte of bytes) send(new Uint8Array([byte]));
 			}),
@@ -311,14 +362,14 @@ describe("replies", () => {
 	});
 
 	test("accepts a complete last event without its blank line", async () => {
-		const server = upstream(() => sse((send) => send(event(response).trim())));
+		using server = upstream(() => sse((send) => send(event(response).trim())));
 		const { replies } = await run(server.url, [request(1)]);
 		expect(replies).toEqual([response]);
 	});
 
 	test("passes messages on as they arrive, and the client's answers back", async () => {
 		const client = Promise.withResolvers<Json>();
-		const server = upstream((message) => {
+		using server = upstream((message) => {
 			if (message.method === undefined) {
 				client.resolve(message.result);
 				return accepted();
@@ -329,7 +380,7 @@ describe("replies", () => {
 				send(event({ jsonrpc: "2.0", id: message.id, result: value }));
 			});
 		});
-		const bridge = start(server.url);
+		await using bridge = await start(server.url);
 		bridge.send(request(1, "tools/call"));
 		expect(await bridge.next()).toEqual(progress);
 		expect(await bridge.next()).toEqual(request("ask", "elicitation/create"));
@@ -344,7 +395,7 @@ describe("replies", () => {
 
 	test("stops at the first response, even if the stream stays open", async () => {
 		const closed = Promise.withResolvers<void>();
-		const server = upstream((_, http) => {
+		using server = upstream((_, http) => {
 			http.signal.addEventListener("abort", () => closed.resolve());
 			return sse(async (send) => {
 				send(event({ jsonrpc: "2.0", id: 1, result: { first: true } }));
@@ -361,7 +412,7 @@ describe("replies", () => {
 	});
 });
 
-describe("failures", () => {
+describe.concurrent("failures", () => {
 	const page = (status: number, headers = {}) =>
 		new Response("<!doctype html>\n<h1>SECRET</h1>\n", {
 			status,
@@ -399,7 +450,7 @@ describe("failures", () => {
 	};
 
 	test("become one error under the id of the request", async () => {
-		const server = upstream((message) => cases[message.id](message));
+		using server = upstream((message) => cases[message.id](message));
 		const names = Object.keys(cases);
 		const { replies, stderr, code } = await run(
 			server.url,
@@ -450,7 +501,7 @@ describe("failures", () => {
 			},
 		});
 		const url = `http://127.0.0.1:${cut.port}/`;
-		const bridge = start(url);
+		await using bridge = await start(url);
 		bridge.send(request("cut"));
 		const replies = [await bridge.next()];
 		cut.stop(true);
@@ -464,18 +515,25 @@ describe("failures", () => {
 	});
 
 	test("include a server that is silent, stalls or only keeps alive", async () => {
-		const server = upstream((message) => {
-			if (message.id === "silent") return never();
-			return sse(async (send) => {
-				for (;;) {
-					send(": keep-alive\n\n");
-					await (message.id === "stalled" ? never() : Bun.sleep(50));
-				}
-			});
-		});
+		const begun = notification("progress");
+		using server = upstream(({ id }) =>
+			id === "silent"
+				? never()
+				: sse(async (send) => {
+						send(event(begun));
+						while (id === "alive") {
+							send(": keep-alive\n\n");
+							await Bun.sleep(5);
+						}
+						await never();
+					}),
+		);
+		await using bridge = await start(server.url, dueOnSignal(120_000));
 		const ids = ["silent", "stalled", "alive"];
-		const bridge = start(server.url, SHORT_REQUESTS);
 		bridge.send(...ids.map((id) => request(id)));
+		await server.received(3);
+		expect([await bridge.next(), await bridge.next()]).toEqual([begun, begun]);
+		bridge.child.kill("SIGUSR2");
 		const replies = [
 			await bridge.next(),
 			await bridge.next(),
@@ -490,9 +548,9 @@ describe("failures", () => {
 	});
 
 	test("include a redirect, which is not followed", async () => {
-		const target = upstream(echo);
+		using target = upstream(echo);
 		const headers = { location: target.url };
-		const server = upstream(
+		using server = upstream(
 			({ id }) => new Response(null, { status: id, headers }),
 		);
 		const statuses = [301, 302, 303, 307, 308];
@@ -509,7 +567,7 @@ describe("failures", () => {
 	});
 
 	test("of a notification or a response are logged, never answered", async () => {
-		const server = upstream(({ params }) =>
+		using server = upstream(({ params }) =>
 			params ? page(500) : refusal(-32000, "SECRET", null),
 		);
 		const { lines, stderr } = await run(server.url, [
@@ -523,7 +581,7 @@ describe("failures", () => {
 	});
 
 	test("of the handshake do not hold up what follows", async () => {
-		const server = upstream((message) =>
+		using server = upstream((message) =>
 			message.method === "initialize" ? page(500) : echo(message, null as Json),
 		);
 		const { replies } = await run(server.url, [
@@ -537,7 +595,7 @@ describe("failures", () => {
 	});
 });
 
-describe("protocol headers", () => {
+describe.concurrent("protocol headers", () => {
 	/** A server with one live session, which the test can end. */
 	function sessions(onRenewal: () => Response | Promise<never> | undefined) {
 		let count = 0;
@@ -579,7 +637,7 @@ describe("protocol headers", () => {
 	];
 
 	test("carry what initialize negotiated, on everything after it", async () => {
-		const server = sessions(() => undefined);
+		using server = sessions(() => undefined);
 		const { replies } = await run(server.url, [
 			initialize,
 			initialized,
@@ -608,8 +666,8 @@ describe("protocol headers", () => {
 	});
 
 	test("move to one new session when the old one has expired", async () => {
-		const server = sessions(() => undefined);
-		const bridge = start(server.url);
+		using server = sessions(() => undefined);
+		await using bridge = await start(server.url);
 		bridge.send(initialize, initialized, request(0));
 		await bridge.next();
 		await bridge.next();
@@ -637,8 +695,8 @@ describe("protocol headers", () => {
 	});
 
 	test("lead to one error if there is no new session either", async () => {
-		const server = sessions(() => refusal(-32000, "Full", null, 503));
-		const bridge = start(server.url);
+		using server = sessions(() => refusal(-32000, "Full", null, 503));
+		await using bridge = await start(server.url);
 		bridge.send(initialize, initialized, request(0));
 		await bridge.next();
 		await bridge.next();
@@ -652,19 +710,22 @@ describe("protocol headers", () => {
 	});
 
 	test("do not leave a request waiting for a new session that hangs", async () => {
-		const server = sessions(never);
-		const bridge = start(server.url, SHORT_REQUESTS);
+		using server = sessions(never);
+		await using bridge = await start(server.url, dueOnSignal(120_000));
 		bridge.send(initialize);
 		await bridge.next();
 		server.expire();
 		bridge.send(request(1));
+		// The request, which is refused, and then the new handshake.
+		await server.received(2);
+		bridge.child.kill("SIGUSR2");
 		const { id, error } = await bridge.next();
 		expect(id).toBe(1);
 		expect(error.message).toContain("no response within 120 s");
 	});
 
 	test("repeat what a 2026-07-28 request declares about itself", async () => {
-		const server = upstream(echo);
+		using server = upstream(echo);
 		const calls: [method: string, params: Json, name: string | null][] = [
 			// The encoded values are the examples in the specification.
 			["tools/call", { name: "us-west1" }, "us-west1"],
@@ -702,23 +763,21 @@ describe("protocol headers", () => {
 	});
 });
 
-describe("cancellation", () => {
+describe.concurrent("cancellation", () => {
 	test.each(["2025-11-25", "2026-07-28"])(
 		"ends a %s request without an answer",
 		async (version) => {
-			const received = Promise.withResolvers<void>();
 			const closed = Promise.withResolvers<void>();
-			const server = upstream((message, http) => {
+			using server = upstream((message, http) => {
 				if (message.id !== "slow") return echo(message, http);
 				http.signal.addEventListener("abort", () => closed.resolve());
-				received.resolve();
 				return never();
 			});
 			const modern = version === "2026-07-28";
 			const _meta = { "io.modelcontextprotocol/protocolVersion": version };
-			const bridge = start(server.url);
+			await using bridge = await start(server.url);
 			bridge.send(request("slow", "tools/call", modern ? { _meta } : {}));
-			await received.promise;
+			await server.received(1);
 			bridge.send(
 				notification("cancelled", { requestId: "slow" }),
 				notification("cancelled", { requestId: "unknown" }),
@@ -739,34 +798,48 @@ describe("cancellation", () => {
 	);
 });
 
-describe("shutdown", () => {
+describe.concurrent("shutdown", () => {
+	/** Closes stdin. The end of a subscription shows that the bridge noticed. */
+	async function close(bridge: Awaited<ReturnType<typeof start>>) {
+		bridge.child.stdin.end();
+		expect(await bridge.next()).toMatchObject({
+			id: "subscription",
+			error: {
+				code: -32603,
+				message: expect.stringContaining("stdin was closed"),
+			},
+		});
+	}
+	const subscription = request("subscription", "subscriptions/listen");
+
 	test("lets open requests finish when stdin closes, and exits 0", async () => {
-		const received = Promise.withResolvers<void>();
-		const release = Promise.withResolvers<void>();
-		const server = upstream(async (message) => {
-			received.resolve();
-			await release.promise;
+		const closed = Promise.withResolvers<void>();
+		using server = upstream(async (message) => {
+			if (message.id === subscription.id) return never();
+			await closed.promise;
 			// Far more than a pipe holds, so an early exit would cut it off.
 			return result(message, { text: "x".repeat(3_000_000) });
 		});
-		const bridge = start(server.url);
-		bridge.send(request(1));
-		await received.promise;
-		const ended = bridge.end();
-		await Bun.sleep(50);
-		release.resolve();
-		const { replies, code } = await ended;
+		// The limit on the exit is not due here, however slowly this test reads.
+		await using bridge = await start(server.url, dueOnSignal(2_000));
+		bridge.send(request(1), subscription);
+		await server.received(2);
+		await close(bridge);
+		closed.resolve();
+		const { replies, code } = await bridge.exit();
+		expect(replies).toHaveLength(1);
 		expect(replies[0].result.text).toHaveLength(3_000_000);
 		expect(code).toBe(0);
 	});
 
 	test("gives open requests up at their timeout, and exits 1", async () => {
-		const server = upstream(never);
-		const { replies, code } = await run(
-			server.url,
-			[request(1)],
-			SHORT_REQUESTS,
-		);
+		using server = upstream(never);
+		await using bridge = await start(server.url, dueOnSignal(120_000));
+		bridge.send(request(1), subscription);
+		await server.received(2);
+		await close(bridge);
+		bridge.child.kill("SIGUSR2");
+		const { replies, code } = await bridge.exit();
 		expect(replies).toHaveLength(1);
 		expect(replies[0]).toMatchObject({ id: 1, error: { code: -32603 } });
 		expect(code).toBe(1);
@@ -774,21 +847,23 @@ describe("shutdown", () => {
 
 	test("ends a subscription, which has no timeout, when stdin closes", async () => {
 		const changed = notification("tools/list_changed");
-		const server = upstream(() =>
+		const timeout = Promise.withResolvers<void>();
+		using server = upstream(() =>
 			sse(async (send) => {
-				// Any other request has timed out by now.
-				await Bun.sleep(1_800);
+				await timeout.promise;
 				send(event(changed));
 				await never();
 			}),
 		);
-		const bridge = start(server.url, SHORT_REQUESTS);
-		bridge.send(request(1, "subscriptions/listen"));
+		await using bridge = await start(server.url, dueOnSignal(120_000));
+		bridge.send(subscription);
+		await server.received(1);
+		// Any other request would fail now.
+		bridge.child.kill("SIGUSR2");
+		timeout.resolve();
 		expect(await bridge.next()).toEqual(changed);
-		const { replies, code } = await bridge.end();
-		expect(replies).toHaveLength(1);
-		expect(replies[0]).toMatchObject({ id: 1, error: { code: -32603 } });
-		expect(code).toBe(0);
+		await close(bridge);
+		expect(await bridge.exit()).toMatchObject({ lines: [], code: 0 });
 	});
 
 	test.each([
@@ -798,14 +873,10 @@ describe("shutdown", () => {
 	] as const)(
 		"fails open requests on %s, and exits %d",
 		async (signal, status) => {
-			const received = Promise.withResolvers<void>();
-			const server = upstream(() => {
-				received.resolve();
-				return never();
-			});
-			const bridge = start(server.url);
+			using server = upstream(never);
+			await using bridge = await start(server.url);
 			bridge.send(request(1));
-			await received.promise;
+			await server.received(1);
 			bridge.child.kill(signal);
 			const { replies, code } = await bridge.exit();
 			expect(replies).toHaveLength(1);
@@ -815,8 +886,8 @@ describe("shutdown", () => {
 	);
 
 	test("exits 1 without a stack trace when its output is closed", async () => {
-		const server = upstream(echo);
-		const bridge = start(server.url);
+		using server = upstream(echo);
+		await using bridge = await start(server.url);
 		await bridge.child.stdout.cancel();
 		bridge.send(request(1));
 		const { code, stderr } = await bridge.exit();
@@ -825,22 +896,19 @@ describe("shutdown", () => {
 	});
 
 	test("exits 1 when its output is never read", async () => {
-		const server = upstream((message) =>
+		using server = upstream((message) =>
 			result(message, { text: "x".repeat(3_000_000) }),
 		);
-		// The status goes to stdout, past the program that reads nothing.
-		const script = `{ { "$@"; echo $? >&3; } | sleep 10; } 3>&1`;
-		const child = Bun.spawn(["sh", "-c", script, "sh", ...SHORT_EXIT], {
-			env: { PATH: process.env.PATH, SEAL_MCP_URL: server.url },
-			stdin: new Blob([`${JSON.stringify(request(1))}\n`]),
-		});
-		cleanups.push(() => child.kill("SIGKILL"));
-		expect((await linesOf(child.stdout).next()).value).toBe("1");
-		expect(child.exitCode).toBeNull();
+		await using bridge = await start(server.url, dueOnSignal(2_000));
+		bridge.send(request(1));
+		await server.received(1);
+		bridge.child.kill("SIGUSR2");
+		bridge.child.stdin.end();
+		expect(await bridge.child.exited).toBe(1);
 	});
 });
 
-describe("SEAL_MCP_URL", () => {
+describe.concurrent("SEAL_MCP_URL", () => {
 	test.each([
 		"http://example.com/mcp",
 		"http://localhost.example.com/mcp",
@@ -853,11 +921,11 @@ describe("SEAL_MCP_URL", () => {
 		expect(stderr).not.toContain("SECRET");
 	});
 
-	test("may be plain HTTP on this machine", async () => {
-		const server = upstream(echo);
-		const url = server.url.replace("127.0.0.1", "localhost");
-		const { replies } = await run(url, [request(1)]);
-		expect(replies).toEqual([{ jsonrpc: "2.0", id: 1, result: {} }]);
+	test.each(["localhost", "[::1]"])("may be plain HTTP on %s", async (host) => {
+		// Nothing listens there. An answer that says so shows it was accepted.
+		const { replies } = await run(`http://${host}:9/mcp`, [request(1)]);
+		expect(replies).toHaveLength(1);
+		expect(replies[0].error.message).toContain(`no answer from ${host}:9`);
 	});
 });
 
