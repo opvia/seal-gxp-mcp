@@ -35,7 +35,18 @@ jobs:
         with:
           node-version: ${{ steps.engines.outputs.node }}
 
-      - name: Test, running the bridge on Node.js
+      - name: Test, running the bridge on the oldest Node.js
+        run: bun test
+        env:
+          BRIDGE_RUNTIME: node
+
+      # Some faults need a newer version: from 24, readline also ends a line at U+2028.
+      - name: Set up Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Test, running the bridge on Node.js 24
         run: bun test
         env:
           BRIDGE_RUNTIME: node

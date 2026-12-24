@@ -108,7 +108,7 @@ test("the package runs once it is installed", async () => {
 			.quiet();
 		const [command] = Object.keys(pkg.bin);
 		const program = realpathSync(join(dir, "node_modules/.bin", command));
-		// CI sets BRIDGE_RUNTIME to the oldest Node.js that "engines" allows.
+		// CI sets BRIDGE_RUNTIME, to run the bridge on Node.js instead of Bun.
 		const runtime = process.env.BRIDGE_RUNTIME ?? process.execPath;
 		const bridge = Bun.spawn([runtime, program], {
 			env: { ...process.env, SEAL_MCP_URL: upstream.url.href },
