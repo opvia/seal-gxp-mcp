@@ -11,8 +11,13 @@ permissions:
 
 jobs:
   test:
+    name: Node ${{ matrix.node }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18.0.0", "22", "24"]
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -24,18 +29,13 @@ jobs:
         with:
           bun-version: 1.5.0
 
-      - name: Read the oldest Node.js version that package.json supports
-        id: engines
-        run: |
-          node=$(jq -er '.engines.node | ltrimstr(">=")' package.json)
-          echo "node=$node" >> "$GITHUB_OUTPUT"
-
       - name: Set up that Node.js version
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ steps.engines.outputs.node }}
+          node-version: ${{ matrix.node }}
+          check-latest: true
 
       - name: Test, running the bridge on Node.js
-        run: bun test
+        run: node --version && bun test
         env:
           BRIDGE_RUNTIME: node
