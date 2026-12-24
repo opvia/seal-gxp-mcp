@@ -39,3 +39,8 @@ jobs:
         run: node --version && bun test
         env:
           BRIDGE_RUNTIME: node
+
+      - name: Repeat the bridge suite, to look for flaky tests
+        run: for i in $(seq 20); do bun test test/bridge.test.ts || exit 1; done
+        env:
+          BRIDGE_RUNTIME: node
