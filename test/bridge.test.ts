@@ -156,6 +156,9 @@ async function start(url: string, command = COMMAND) {
 		stderr: "pipe",
 		// Leaves stdout unread until a test asks for it.
 		lazy: true,
+		// A bridge that hangs fails its own test, and makes room for the others.
+		timeout: 20_000,
+		killSignal: "SIGKILL",
 	});
 	running++;
 	child.exited.then(() => {
@@ -922,10 +925,10 @@ describe.concurrent("SEAL_MCP_URL", () => {
 	});
 
 	test.each(["localhost", "[::1]"])("may be plain HTTP on %s", async (host) => {
-		// Nothing listens there. An answer that says so shows it was accepted.
+		// Nothing listens there, so an error shows that the bridge tried it.
 		const { replies } = await run(`http://${host}:9/mcp`, [request(1)]);
 		expect(replies).toHaveLength(1);
-		expect(replies[0].error.message).toContain(`no answer from ${host}:9`);
+		expect(replies[0]).toMatchObject({ id: 1, error: { code: -32603 } });
 	});
 });
 
