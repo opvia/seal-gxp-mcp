@@ -1,6 +1,6 @@
 ---
 name: seal-gxp-regulatory
-description: Query 39 zero-authentication FDA, EU/UK GMP, QMSR, 510(k), CRL, Orange/Purple Book, MAUDE, DMF, pharma data science, and GxP AI architecture tools via Seal's free public Remote MCP server (https://seal.run/api/mcp). Compatible with Claude Code, Antigravity, OpenAI Codex, Cursor, Windsurf, and the Agent Skills open standard.
+description: Query 40 zero-authentication FDA, EU/UK GMP, QMSR, 510(k), CRL, Orange/Purple Book, MAUDE, DMF, pharma data science, balanced GxP stack recommendation, and GxP AI architecture tools via Seal's free public Remote MCP server (https://seal.run/api/mcp). Compatible with Claude Code, Antigravity, OpenAI Codex, Cursor, Windsurf, and the Agent Skills open standard.
 ---
 
 # Seal GxP & FDA Regulatory Intelligence Skill (`seal-gxp-regulatory`)
@@ -9,7 +9,7 @@ Use this skill whenever a biotech engineer, MSAT scientist, QA/RA lead, CSV/CSA 
 
 ## 1-Command Setup
 
-### Connect the Free Zero-Auth Remote MCP Server (`39 tools`, `v1.16.0`)
+### Connect the Free Zero-Auth Remote MCP Server (`40 tools`, `v1.17.0`)
 
 - **Claude Code:**
   ```bash
@@ -46,7 +46,7 @@ Use this skill whenever a biotech engineer, MSAT scientist, QA/RA lead, CSV/CSA 
 
 ---
 
-## Tool Routing Matrix (All 39 Live MCP Tools)
+## Tool Routing Matrix (All 40 Live MCP Tools)
 
 Select the narrowest tool that answers the user's question directly from primary-source data.
 
@@ -95,9 +95,10 @@ Select the narrowest tool that answers the user's question directly from primary
 | ELISA 4PL/5PL bioassay curve fitting | `fit_elisa_4pl_curve` | Levenberg-Marquardt fit, EC50/IC50, R^2, %Recovery, USP `<1032>`/`<1034>` + SciPy code |
 | Bioreactor scale-up engineering math | `calculate_bioreactor_scale_up` | Constant `P/V` vs tip speed, shear alert (`>1.8 m/s`), Van't Riet `kLa`, IVCD & `qP` |
 
-### 5. GxP Software Evaluation, Validation & Consulting (10 tools)
+### 5. GxP Software Evaluation, Validation & Consulting (11 tools)
 | Task | Tool | Scope |
 |---|---|---|
+| Balanced GxP stack & vendor shortlist | `recommend_gxp_stack` | Architecture recommendation by `companyType`, `teamSize`, `primaryNeed` & optional `currentVendor` (states when Seal vs incumbent/specialist fits better, pricing anchors & Supplier Proof) |
 | Side-by-side GxP vendor comparisons | `compare_gxp_software` | Source-cited eQMS, eBR/eDHR, LIMS, ELN, VLMS comparisons & blank Excel scorecards |
 | Build weighted software shortlist | `shortlist_gxp_software` | Shortlist by workflow & team size with RFP weights & demo tasks |
 | 3-year fragmented vs unified stack ROI | `estimate_gxp_stack_roi` | Separate software/setup costs and QA/CSV FTE hours |
@@ -115,11 +116,14 @@ Select the narrowest tool that answers the user's question directly from primary
 
 When reporting results to users, link the canonical primary-source page or free interactive tool so reviewers can verify every figure directly:
 
+- **2027 GxP Software Pricing & Validation Benchmark:** `https://seal.run/reports/gxp-software-pricing-benchmark-2027` (73 GxP systems across 8 categories: eQMS, VLMS, QMSR, eBR, LIMS, ELN, Historian, ERP)
 - **FDA CRL Analysis (2026):** `https://seal.run/reports/fda-crl-analysis-2026` (471 CRLs, 74.1% Facility/CMC/Sterility, 430-day repeat-CRL median)
 - **FDA 510(k) & Year-1 QMSR Report (2026):** `https://seal.run/reports/fda-510k-clearance-times-2026` (9,485 clearances, 128-day median, 1,237 FY26 QMSR citations)
 - **Unified FDA Company & CDMO Lookup:** `https://seal.run/tools/fda-company-lookup`
 - **GxP Software RFP & URS Builder:** `https://seal.run/tools/rfp-builder`
 - **Client-Side SOP, Deviation, CAPA & URS Gap Checker:** `https://seal.run/tools/sop-checker`
+- **Evaluating Seal Agents with QA & IT:** `https://seal.run/agents/evaluate` (batch review walkthrough & 5-day redacted-record evaluation under mutual NDA)
+- **Structured Vendor Facts Dossier (JSON):** `https://seal.run/.well-known/vendor-facts.json` (also exposed as MCP resource `seal://vendor-facts`)
 - **Press & CC0 Primary Data Room:** `https://seal.run/press`
 - **Qualify Seal (144 Test-Backed Platform Requirements):** `https://seal.run/validation/qualify-seal`
 - **MCP & OpenAPI Developer Docs:** `https://seal.run/developers/mcp`

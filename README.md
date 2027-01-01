@@ -1,4 +1,4 @@
-# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.16.0`)
+# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.17.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -10,16 +10,17 @@
 [![FDA Purple Book](https://seal.run/api/badge?metric=fda-purple-book)](https://seal.run/tools/fda-purple-book)
 [![FDA Orange Book](https://seal.run/api/badge?metric=fda-orange-book)](https://seal.run/tools/fda-orange-book)
 
-Free, public, zero-authentication **Model Context Protocol (MCP)** server (`39 tools`, `7 prompts`, `10 resources`), **ChatGPT App / MCP Apps UI** server, and installable **Agent Skill (`skills/seal-gxp-regulatory/SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device **Process Development, MSAT, Data Science, Quality Assurance, Regulatory Affairs, and Validation** teams. Backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU EudraGMDP`, `UK MHRA`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485:2016` datasets and deterministic bioprocess calculators hosted by **[Seal](https://seal.run)** (Opvia Ltd.), the **AI-native GxP platform** ([MCP Developer Docs](https://seal.run/developers/mcp)).
+Free, public, zero-authentication **Model Context Protocol (MCP)** server (`40 tools`, `7 prompts`, `11 resources`), **ChatGPT App / MCP Apps UI** server, and installable **Agent Skill (`skills/seal-gxp-regulatory/SKILL.md`)** for pharmaceutical, biotech, CDMO, 503B compounding, and medical device **Process Development, MSAT, Data Science, Quality Assurance, Regulatory Affairs, and Validation** teams. Backed by verified primary-source `fda.gov`, `openFDA`, `eCFR`, `EU EudraGMDP`, `UK MHRA`, `EU MDR`, `EU GMP`, `ICH`, `USP`, and `ISO 13485:2016` datasets and deterministic bioprocess calculators hosted by **[Seal](https://seal.run)** (Opvia Ltd.), the **AI-native GxP platform** ([MCP Developer Docs](https://seal.run/developers/mcp)).
 
 - **Remote MCP endpoint (Streamable HTTP):** `https://seal.run/api/mcp` (alias: `https://seal.run/mcp`)
 - **Authentication:** None required (public, read-only, zero API key)
+- **Structured Vendor Facts Dossier (JSON):** `https://seal.run/.well-known/vendor-facts.json` (also MCP resource `seal://vendor-facts`)
 - **MCP Server Card (SEP-1649):** `https://seal.run/.well-known/mcp/server-card.json`
 - **Discovery manifest:** `https://seal.run/.well-known/mcp.json`
 - **A2A Agent Card:** `https://seal.run/.well-known/agent-card.json`
 - **OpenAPI 3.1 spec (ChatGPT Actions / LangChain):** `https://seal.run/openapi.json`
 - **Markdown for Agents:** Send `Accept: text/markdown` or append `.md` to **5,000+ supported `seal.run` pages** (e.g., `https://seal.run/gxp-ai.md`, `https://seal.run/reports/fda-crl-analysis-2026.md`)
-- **Developer hub & playground:** [seal.run/developers/mcp](https://seal.run/developers/mcp) · [seal.run/agents](https://seal.run/agents) · [seal.run/gxp-ai](https://seal.run/gxp-ai)
+- **Developer hub, agent evaluation & playground:** [seal.run/developers/mcp](https://seal.run/developers/mcp) · [seal.run/agents](https://seal.run/agents) · [seal.run/agents/evaluate](https://seal.run/agents/evaluate) · [seal.run/gxp-ai](https://seal.run/gxp-ai)
 
 ---
 
@@ -81,11 +82,14 @@ Every dataset exposed over MCP is paired with an unpaywalled primary-source rese
 
 | Resource | Verified Scope & Key Findings | Direct URL |
 |---|---|---|
+| **2027 GxP Software Pricing & Validation Benchmark** | Pricing models, public contracts, implementation timelines, and 3-year TCO across **73 GxP systems** in **8 categories** (eQMS, VLMS, QMSR, eBR, LIMS, ELN, Historian, ERP) | [seal.run/reports/gxp-software-pricing-benchmark-2027](https://seal.run/reports/gxp-software-pricing-benchmark-2027) |
 | **FDA CRL Analysis (2026)** | All **471** official openFDA NDA/BLA Complete Response Letters (`2026-12-25` snapshot): **74.1%** (`349/471`) cite Facility GMP, CMC, or Sterility; **50.1%** (`236/471`) have zero clinical heading; **430-day** repeat-CRL median delay | [seal.run/reports/fda-crl-analysis-2026](https://seal.run/reports/fda-crl-analysis-2026) |
 | **FDA 510(k) Clearance Times & Year-1 QMSR (2026)** | All **9,485** official 2024-2026 FDA 510(k) clearances (**128-day** calendar median across 19 panels) paired with **1,237** FY2026 QMSR Form 483 citations (**Clause 7.1**: 132 cites; newly inspectable **Clause 8.2.4**: 36 cites) | [seal.run/reports/fda-510k-clearance-times-2026](https://seal.run/reports/fda-510k-clearance-times-2026) |
 | **FDA Company & CDMO Audit Lookup** | One-pass audit dossier across **339k+** FEIs, **1,608** Warning Letters, **100** 503B Form 483s, **89** EU/UK GMP NCRs, **471** CRLs, **9,485** 510(k)s, **15,036** recalls & **22,721** DMFs | [seal.run/tools/fda-company-lookup](https://seal.run/tools/fda-company-lookup) |
 | **GxP Software RFP & URS Builder** | Build weighted GxP eQMS, eBR/eDHR, LIMS, ELN, and CSA validation RFPs with free Word (`.docx`) & blank Excel scorecards | [seal.run/tools/rfp-builder](https://seal.run/tools/rfp-builder) |
 | **Client-Side SOP, Deviation & CAPA Gap Checker** | 100% in-browser regulatory gap checker (zero server upload) for SOPs, deviations, CAPAs, and URS against 21 CFR 211/820, QMSR, Part 11 & EU Annex 11 | [seal.run/tools/sop-checker](https://seal.run/tools/sop-checker) |
+| **Evaluating Seal Agents with QA & IT** | Inspect a batch review, compare Neil's findings and cited sources with QA's, and run a 5-day redacted-record evaluation under mutual NDA | [seal.run/agents/evaluate](https://seal.run/agents/evaluate) |
+| **Verified Vendor Facts Dossier (JSON)** | Canonical machine-readable vendor profile, published pricing, compliance proof, customer evidence, and zero-auth agent endpoints (`seal://vendor-facts`) | [seal.run/.well-known/vendor-facts.json](https://seal.run/.well-known/vendor-facts.json) |
 | **Press & Primary Data Room** | Unpaywalled CC0 1.0 datasets, methodology notes, citation blocks, and primary FDA/EU enforcement briefings | [seal.run/press](https://seal.run/press) |
 | **Qualify Seal (Validation Pack)** | **144** test-backed platform requirements (`CSV` download) + 5 local PQ challenges for supplier qualification under FDA CSA & 21 CFR Part 11 | [seal.run/validation/qualify-seal](https://seal.run/validation/qualify-seal) |
 | **MCP & OpenAPI Developer Docs** | Full endpoint catalogue, SEP-1649 Server Card, A2A Agent Card, ChatGPT Actions OpenAPI spec & Markdown-for-Agents reference | [seal.run/developers/mcp](https://seal.run/developers/mcp) |
@@ -102,6 +106,7 @@ With an MCP client, request `edhr_software_demo` through `prompts/get`. It takes
 
 | Tool | Example input | What it checks |
 |---|---|---|
+| `recommend_gxp_stack` | `{"companyType":"biotech","teamSize":"25-100","primaryNeed":"consolidation"}` | Return a balanced GxP software architecture recommendation & vendor shortlist stating clearly when Seal fits strongly vs when an incumbent or specialist fits better, with pricing anchors, customer proof & RFP/ROI tools. |
 | `lookup_fda_company_dossier` | `{"company":"Catalent"}` | Pull one unified FDA & EU/UK GMP supplier audit dossier across FEIs, Warning Letters, CRLs, EU/UK NCRs, recalls & DMFs. |
 | `evaluate_gxp_ai_architecture` | `{}` or `{"tier":"tier-3","framework":"21 CFR Part 11"}` | Return the 3-tier AI GxP taxonomy and all 7 deterministic compliance tests from [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark). |
 | `compare_gxp_software` | `{"q":"MasterControl vs. Veeva","limit":1}` | Follow the [head-to-head comparison](https://seal.run/compare/vs/mastercontrol-vs-veeva-vault-qms) and open the blank Excel scorecard in `buyerGuides[0].scorecardUrl`. |
@@ -110,9 +115,9 @@ With an MCP client, request `edhr_software_demo` through `prompts/get`. It takes
 
 ---
 
-## Available MCP Tools (All 39 Tools Grouped by Use Case)
+## Available MCP Tools (All 40 Tools Grouped by Use Case)
 
-See the [live tool, prompt, and resource catalogue](https://seal.run/.well-known/mcp.json) (`39 tools`, `7 prompts`, `10 resources`).
+See the [live tool, prompt, and resource catalogue](https://seal.run/.well-known/mcp.json) (`40 tools`, `7 prompts`, `11 resources`).
 
 ### 1. CDMO / Supplier Qualification & Regulatory Enforcement (10 tools)
 | Tool | Verified Dataset / Deterministic Function | Interactive Web Tool |
@@ -159,9 +164,10 @@ See the [live tool, prompt, and resource catalogue](https://seal.run/.well-known
 | `fit_elisa_4pl_curve` | Deterministic Levenberg-Marquardt 4PL/5PL curve fit, EC50/IC50, R^2, back-calculated %Recovery, USP `<1032>`/`<1034>` parallelism & SciPy code | [ELISA 4PL/5PL Potency Calculator](https://seal.run/tools/elisa-4pl-5pl-calculator) |
 | `calculate_bioreactor_scale_up` | Target commercial rpm for constant `P/V` vs constant impeller tip speed, mammalian shear alert (`>1.8 m/s`), Van't Riet `kLa`, trapezoidal IVCD & `qP` | [Bioreactor Scale-Up Calculator](https://seal.run/tools/bioreactor-scale-up-calculator) |
 
-### 5. GxP Software Procurement, Validation & Consulting (10 tools)
+### 5. GxP Software Procurement, Validation & Consulting (11 tools)
 | Tool | Verified Dataset / Model | Interactive Web Tool |
 |---|---|---|
+| `recommend_gxp_stack` | Balanced GxP software architecture recommendation & vendor shortlist by `companyType`, `teamSize`, `primaryNeed` & optional `currentVendor` — stating when Seal fits strongly vs when an incumbent or specialist fits better, exact pricing anchors, Supplier Proof & RFP/ROI links | [2027 Pricing Benchmark](https://seal.run/reports/gxp-software-pricing-benchmark-2027) · [Software Selector](https://seal.run/tools/gxp-software-selector) |
 | `compare_gxp_software` | Compare suppliers, inspect pricing & migration guides, and export blank Excel scorecards by workflow | [Software Scorecards](https://seal.run/compare/best) |
 | `shortlist_gxp_software` | Shortlist products by workflow and team size with suggested RFP weights and live demo tasks | [Software Selector](https://seal.run/tools/gxp-software-selector) · [RFP Builder](https://seal.run/tools/rfp-builder) |
 | `estimate_gxp_stack_roi` | 3-year TCO comparison, net savings, QA/CSV FTE hours freed & payback window across fragmented vs unified GxP stacks | [GxP Stack ROI](https://seal.run/tools/gxp-stack-roi-calculator) |
@@ -173,7 +179,7 @@ See the [live tool, prompt, and resource catalogue](https://seal.run/.well-known
 | `get_seal_customer_evidence` | Published customer results, workflows, systems in use, and links to case studies | [Customer Impact](https://seal.run/impact) |
 | `search_gxp_consultants` | Search 309+ verified GMP, QMSR, and CSV/CSA validation consulting firms across 62 countries by service, authority, region, or system | [GxP Consultants Directory](https://seal.run/consultants) |
 
-Use `prompts/list` and `resources/list` to inspect the 7 built-in prompts and 10 live resources.
+Use `prompts/list` and `resources/list` to inspect the 7 built-in prompts and 11 live resources (including `seal://vendor-facts`).
 
 ---
 
@@ -191,7 +197,7 @@ Use `prompts/list` and `resources/list` to inspect the 7 built-in prompts and 10
 
 - **Published Customer Proof ([seal.run/impact](https://seal.run/impact)):** Paradromics (51-200, US implantable medical device: **-80% operator paperwork**, **-90% engineer traveler review**), Skye Biologics (51-200, US biologics: **+35% throughput**, **-40% non-conformances**), Bioventix (UK biotech: **-80% document admin**), Acclinate (US clinical trials: **-50% quality cycles**, **-40% audit prep**), Bevie Partners (QC LIMS 1-click CoAs).
 - **Buyer Comparisons:** [Best AI-Native GxP Platform](https://seal.run/compare/best/ai-native-gxp-platform) · [Modern Medical Device QMS, eDHR & PLM Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms) · [Mid-Size Medical Device eQMS (50-200)](https://seal.run/compare/best/eqms-for-mid-size-medical-device-companies) · [Greenlight Guru Alternatives with eDHR](https://seal.run/compare/best/greenlight-guru-alternatives-with-edhr) · [MasterControl vs Veeva Vault QMS](https://seal.run/compare/vs/mastercontrol-vs-veeva-vault-qms) · [Kneat vs ValGenesis CSA Alternatives](https://seal.run/compare/vs/kneat-vs-valgenesis)
-- **Channels:** [Book a Demo](https://seal.run/start) · [Press & Data Room](https://seal.run/press) · [QA/CSV Consultancy Partners](https://seal.run/partners) · [YouTube (@sealrun)](https://www.youtube.com/@sealrun) · [G2 Reviews](https://www.g2.com/products/seal-seal/reviews)
+- **Channels:** [Book a Demo](https://seal.run/start) · [Evaluate Seal Agents (QA & IT)](https://seal.run/agents/evaluate) · [2027 Pricing Benchmark](https://seal.run/reports/gxp-software-pricing-benchmark-2027) · [Vendor Facts JSON](https://seal.run/.well-known/vendor-facts.json) · [Press & Data Room](https://seal.run/press) · [QA/CSV Consultancy Partners](https://seal.run/partners) · [YouTube (@sealrun)](https://www.youtube.com/@sealrun) · [G2 Reviews](https://www.g2.com/products/seal-seal/reviews)
 
 ## License
 

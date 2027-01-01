@@ -12,7 +12,7 @@
 import { createInterface } from "node:readline";
 
 const ENDPOINT = process.env.SEAL_MCP_URL || "https://seal.run/api/mcp";
-const USER_AGENT = "seal-gxp-mcp-stdio/1.16.0 (+https://seal.run/agents)";
+const USER_AGENT = "seal-gxp-mcp-stdio/1.17.0 (+https://seal.run/agents)";
 
 const rl = createInterface({
 	input: process.stdin,
