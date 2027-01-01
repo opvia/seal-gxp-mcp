@@ -1,4 +1,4 @@
-# Smithery configuration for Seal GxP AI, FDA & EU GMP MCP Server (v1.15.0, 38 tools) by Seal (https://seal.run/gxp-ai)
+# Smithery configuration for Seal GxP AI, FDA & EU GMP MCP Server (v1.16.0, 39 tools) by Seal (https://seal.run/agents)
 runtime: "node"
 startCommand:
   type: "stdio"
