@@ -74,5 +74,23 @@ describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
 				(t) => t.name === "lookup_fda_company_dossier",
 			),
 		);
+
+		const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+		const skill = readFileSync(
+			new URL("../skills/seal-gxp-regulatory/SKILL.md", import.meta.url),
+			"utf8",
+		);
+		assert.ok(skill.startsWith("---\nname: seal-gxp-regulatory\n"));
+		assert.ok(skill.includes("https://seal.run/api/mcp"));
+		for (const tool of toolsJson.result?.tools ?? []) {
+			assert.ok(
+				tool.name && readme.includes(`\`${tool.name}\``),
+				`README.md missing live MCP tool: ${tool.name}`,
+			);
+			assert.ok(
+				tool.name && skill.includes(`\`${tool.name}\``),
+				`skills/seal-gxp-regulatory/SKILL.md missing live MCP tool: ${tool.name}`,
+			);
+		}
 	});
 });
