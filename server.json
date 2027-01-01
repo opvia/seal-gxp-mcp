@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.opvia/seal-gxp",
   "title": "Seal GxP AI, FDA & EU GMP MCP",
-  "description": "Free zero-auth GxP AI MCP (39 FDA/EU/AI & audit dossier tools) by Seal (https://seal.run).",
-  "version": "1.16.0",
+  "description": "Free zero-auth GxP AI MCP (40 FDA/EU/AI, audit & stack tools) by Seal (https://seal.run).",
+  "version": "1.17.0",
   "websiteUrl": "https://seal.run/agents",
   "repository": {
     "url": "https://github.com/opvia/seal-gxp-mcp",
