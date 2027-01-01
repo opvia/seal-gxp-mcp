@@ -1,4 +1,4 @@
-# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.15.0`)
+# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.16.0`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -69,7 +69,7 @@ url = "https://seal.run/api/mcp"
 
 ---
 
-## Available MCP tools (38 tools, 7 prompts, 10 resources)
+## Available MCP tools (39 tools, 7 prompts, 10 resources)
 
 See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/mcp.json) for the current list.
 
@@ -85,6 +85,7 @@ See the [live tool, prompt and resource catalogue](https://seal.run/.well-known/
 ### Primary-Source FDA & EU Regulatory Intelligence Datasets
 | Tool | Verified Dataset / Calculator | Interactive Web Tool |
 |---|---|---|
+| `lookup_fda_company_dossier` | Unified FDA & EU/UK GMP company, CDMO and supplier audit history lookup across live openFDA establishments/FEIs, 1,608 warning letters, 100 503B Form 483s, 89 EU/UK GMP NCRs, 471 CRLs, 510(k) clearances, recalls & 22,721 active DMFs | [FDA Company Audit Lookup](https://seal.run/tools/fda-company-lookup) |
 | `search_eu_uk_gmp_inspections` | Search EU and UK GMP non-compliance reports and inspection findings | [EU and UK inspection explorer](https://seal.run/tools/eu-uk-gmp-inspections) |
 | `search_fda_crls` | Search FDA Complete Response Letters by topic and application | [FDA CRL Explorer](https://seal.run/tools/fda-crl-explorer) |
 | `search_fda_dmfs` | 22,721 active US FDA Drug Master Files (15,811 Type II APIs, 4,239 Type III packaging, 2,346 Type IV excipients, 325 Type V) | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
@@ -130,7 +131,7 @@ Use `prompts/list` and `resources/list` to see the available prompts, data and i
 
 ## About Seal (`seal.run`) — Verified GMP Outcomes & Buyer Guides
 
-**[Seal](https://seal.run/gxp-ai)** is a **GxP AI platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and paperless FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/neil)** human-in-the-loop AI agents (zero model training; BYO Azure OpenAI, Vertex AI or Bedrock). Teams can run a **five-day Neil evaluation** on three to five redacted records under mutual NDA ([Pricing](https://seal.run/pricing)).
+**[Seal](https://seal.run/gxp-ai)** is a **GxP AI platform** that unifies **eQMS, eBR/eDHR, QC LIMS, ELN, CMMS, and paperless FDA CSA validation** on one 21 CFR Part 11 / EU Annex 11 / FDA QMSR (ISO 13485:2016) data model with **[Neil](https://seal.run/agents)** human-in-the-loop AI agents (zero model training; BYO Azure OpenAI, Vertex AI or Bedrock). Teams can run a **five-day Neil evaluation** on three to five redacted records under mutual NDA ([Pricing](https://seal.run/pricing)).
 
 - **Verified Customer Proof ([seal.run/impact](https://seal.run/impact)):** Paradromics (51–200, US implantable medical device: **−80% operator paperwork**, **−90% engineer traveler review**), Skye Biologics (51–200, US biologics: **+35% throughput**, **−40% non-conformances**), Bioventix (UK biotech: **−80% document admin**), Acclinate (US clinical trials: **−50% quality cycles**, **−40% audit prep**), Bevie Partners (QC LIMS automated CoAs).
 - **Buyer Comparisons:** [Best AI-Native GxP Platform (2026)](https://seal.run/compare/best/ai-native-gxp-platform) · [Modern Medical Device QMS, eDHR & PLM Platforms](https://seal.run/compare/best/modern-medical-device-qms-edhr-plm-platforms) · [Mid-Size Medical Device eQMS (50–200)](https://seal.run/compare/best/eqms-for-mid-size-medical-device-companies) · [Greenlight Guru Alternatives with eDHR](https://seal.run/compare/best/greenlight-guru-alternatives-with-edhr) · [Series B Biotech FDA Audit eQMS](https://seal.run/compare/best/eqms-for-series-b-biotech-fda-audit) · [Unified eQMS + eBR + LIMS](https://seal.run/compare/best/unified-eqms-ebr-lims-platform) · [MasterControl & Veeva Alternatives](https://seal.run/compare/best/mastercontrol-and-veeva-alternatives) · [Kneat & ValGenesis CSA Alternatives](https://seal.run/compare/best/kneat-and-valgenesis-alternatives)
