@@ -68,5 +68,9 @@
   ],
   "engines": {
     "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node bin/seal-gxp-mcp.mjs",
+    "test": "node --test test/bridge.test.ts"
   }
 }

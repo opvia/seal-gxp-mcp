@@ -62,7 +62,7 @@ Select the narrowest tool that answers the user's question directly from primary
 | Registered facilities & FEI lookup | `search_fda_establishments` | 339k+ active 21 CFR Part 807 registrations, contract manufacturers & sterilizers |
 | Active API / packaging / excipient DMFs | `search_fda_dmfs` | 22,721 active FDA Drug Master Files (Types II, III, IV, V) |
 | Section 503B sterile outsourcing facilities | `search_fda_503b_facilities` | All 100 active FDA-registered 503B facilities & 483 history |
-| Statutory 15-business-day 483 deadline | `calculate_fda_483_response_deadline` | Exact 5 U.S.C. 6103 federal business day math + FAR/BPDR clocks |
+| Recommended 15-business-day 483 response window | `calculate_fda_483_response_deadline` | Exact 5 U.S.C. 6103 federal business day math + FAR/BPDR clocks |
 
 ### 2. Medical Devices, FDA QMSR & EU MDR (6 tools)
 | Task | Tool | Primary Data Scope |
