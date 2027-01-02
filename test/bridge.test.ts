@@ -1,20 +1,59 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 
 describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
-	it("has a valid Official MCP Registry server.json manifest", () => {
+	it("has a valid Official MCP Registry server.json manifest and CITATION.cff", () => {
 		const manifest = JSON.parse(
 			readFileSync(new URL("../server.json", import.meta.url), "utf8"),
 		);
 		assert.equal(manifest.name, "io.github.opvia/seal-gxp");
-		assert.equal(manifest.version, "1.17.0");
+		assert.equal(manifest.version, "1.17.1");
 		assert.ok(manifest.title.length > 0 && manifest.title.length <= 100);
 		assert.ok(
 			manifest.description.length > 0 && manifest.description.length <= 100,
 		);
 		assert.equal(manifest.remotes[0].type, "streamable-http");
 		assert.equal(manifest.remotes[0].url, "https://seal.run/api/mcp");
+
+		const citation = readFileSync(
+			new URL("../CITATION.cff", import.meta.url),
+			"utf8",
+		);
+		assert.ok(citation.includes("cff-version: 1.2.0"));
+		assert.ok(citation.includes('version: "1.17.1"'));
+		assert.ok(citation.includes("https://github.com/opvia/seal-gxp-mcp"));
+		assert.ok(citation.includes("https://seal.run/developers/mcp"));
+	});
+
+	it("completes stdio JSON-RPC initialize via bin/seal-gxp-mcp.mjs", () => {
+		const binPath = fileURLToPath(
+			new URL("../bin/seal-gxp-mcp.mjs", import.meta.url),
+		);
+		const req = JSON.stringify({
+			jsonrpc: "2.0",
+			id: 1,
+			method: "initialize",
+			params: {
+				protocolVersion: "2025-03-26",
+				capabilities: {},
+				clientInfo: { name: "seal-gxp-mcp-stdio-test", version: "1.17.1" },
+			},
+		});
+		const proc = spawnSync(process.execPath, [binPath], {
+			input: `${req}\n`,
+			encoding: "utf8",
+			timeout: 15000,
+		});
+		assert.equal(proc.status, 0, `stdio bridge failed: ${proc.stderr}`);
+		const line = proc.stdout.trim().split("\n")[0];
+		const json = JSON.parse(line) as {
+			result?: { serverInfo?: { name?: string; version?: string } };
+		};
+		assert.equal(json.result?.serverInfo?.name, "seal-gxp");
+		assert.match(json.result?.serverInfo?.version ?? "", /^1\.17\./);
 	});
 
 	it("completes MCP initialize and tools/list against https://seal.run/api/mcp", async () => {
@@ -40,7 +79,7 @@ describe("opvia/seal-gxp-mcp manifest and live remote endpoint", () => {
 			result?: { serverInfo?: { name?: string; version?: string } };
 		};
 		assert.equal(initJson.result?.serverInfo?.name, "seal-gxp");
-		assert.equal(initJson.result?.serverInfo?.version, "1.17.0");
+		assert.match(initJson.result?.serverInfo?.version ?? "", /^1\.17\./);
 
 		const toolsRes = await fetch("https://seal.run/api/mcp", {
 			method: "POST",

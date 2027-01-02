@@ -1,6 +1,6 @@
 {
   "name": "@seal-run/gxp-mcp",
-  "version": "1.17.0",
+  "version": "1.17.1",
   "mcpName": "io.github.opvia/seal-gxp",
   "description": "Free zero-auth GxP AI MCP server (40 tools) by Seal (https://seal.run/agents): balanced GxP stack recommendations (recommend_gxp_stack), unified FDA company/CDMO audit dossier lookup, 7-Test GxP AI Benchmark, 309+ GxP consultancies, EU EudraGMDP & UK MHRA NCRs, 471 FDA CRLs, 26.8M MAUDE, 339k FEIs, 22.7k DMFs, Form 483, QMSR, 510(k), PMA, Orange/Purple Book, and Pharma Data Science calculators.",
   "license": "MIT",
@@ -19,6 +19,7 @@
   "files": [
     "bin/",
     "skills/",
+    "CITATION.cff",
     "server.json",
     "smithery.yaml",
     "README.md",
