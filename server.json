@@ -3,8 +3,8 @@
   "name": "io.github.opvia/seal-gxp",
   "title": "Seal GxP AI, FDA & EU GMP MCP",
   "description": "Free zero-auth GxP AI MCP (40 FDA/EU/AI, audit & stack tools) by Seal (https://seal.run).",
-  "version": "1.17.0",
-  "websiteUrl": "https://seal.run/agents",
+  "version": "1.17.1",
+  "websiteUrl": "https://seal.run/developers/mcp",
   "repository": {
     "url": "https://github.com/opvia/seal-gxp-mcp",
     "source": "github"

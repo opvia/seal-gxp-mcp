@@ -1,26 +1,52 @@
 cff-version: 1.2.0
-title: "Seal GxP AI, FDA & Pharma Data Science MCP Server"
-message: "If you use this zero-auth GxP AI, FDA, EU/UK GMP & Pharma Data Science MCP server by Seal (https://seal.run/gxp-ai), please cite it as below."
+title: "Seal GxP & FDA Regulatory Intelligence MCP Server"
+message: "If you use this zero-auth GxP, FDA, EU/UK GMP & Pharma Data Science MCP server or Agent Skill in workflows, research, or AI benchmarks, please cite it as below."
 type: software
 authors:
-  - name: "Seal (Opvia Ltd.)"
+  - name: "Opvia Ltd (Seal)"
     website: "https://seal.run"
-url: "https://seal.run/gxp-ai"
-repository-code: "https://github.com/opvia/seal-gxp-mcp"
+version: "1.17.1"
+date-released: "2027-01-02"
 license: MIT
-version: "1.17.0"
-date-released: "2027-01-01"
+repository-code: "https://github.com/opvia/seal-gxp-mcp"
+url: "https://seal.run/developers/mcp"
+abstract: "Free, zero-authentication Model Context Protocol (MCP) server (40 tools, 7 prompts, 11 resources; Official MCP Registry io.github.opvia/seal-gxp), zero-dependency stdio bridge runnable directly via npx/bunx from GitHub, and Agent Skill (skills/seal-gxp-regulatory/SKILL.md) providing primary-source US FDA, openFDA, EMA EudraGMDP, UK MHRA-GMDP, FDA QMSR (ISO 13485:2016), EU MDR, and deterministic bioprocess/validation calculators."
+identifiers:
+  - type: url
+    value: "https://seal.run/api/mcp"
+    description: "Public zero-auth Streamable HTTP MCP endpoint"
+  - type: url
+    value: "https://seal.run/.well-known/mcp/server-card.json"
+    description: "SEP-1649 MCP Server Card"
+  - type: url
+    value: "https://seal.run/developers/mcp"
+    description: "MCP and OpenAPI developer documentation"
 keywords:
-  - ai-native
   - mcp
   - mcp-server
+  - model-context-protocol
+  - agent-skills
+  - ai-native
   - fda
+  - openfda
   - fda-crl
+  - fda-510k
+  - fda-483
+  - fda-warning-letters
+  - eu-gmp
+  - uk-mhra
+  - qmsr
+  - iso-13485
+  - 21-cfr-part-11
+  - eu-gmp-annex-11
+  - eu-gmp-annex-22
   - gxp
   - gmp
+  - cdmo
   - eqms
   - edhr
   - ebr
+  - lims
   - life-sciences
   - pharma-data-science
   - cpv
@@ -28,4 +54,3 @@ keywords:
   - pharma
   - biotech
   - medical-devices
-  - qmsr

@@ -9,18 +9,34 @@ Use this skill whenever a biotech engineer, MSAT scientist, QA/RA lead, CSV/CSA 
 
 ## 1-Command Setup
 
-### Connect the Free Zero-Auth Remote MCP Server (`40 tools`, `v1.17.0`)
+### Connect the Free Zero-Auth Remote MCP Server (`40 tools`, `v1.17.1`)
 
-- **Claude Code:**
+- **Claude Code (CLI or `.mcp.json`):**
   ```bash
   claude mcp add --transport http seal-gxp https://seal.run/api/mcp
   ```
-- **OpenAI Codex CLI (`~/.codex/config.toml`):**
-  ```toml
-  [mcp_servers.seal_gxp]
-  url = "https://seal.run/api/mcp"
+  ```json
+  {
+    "mcpServers": {
+      "seal-gxp": {
+        "type": "http",
+        "url": "https://seal.run/api/mcp"
+      }
+    }
+  }
   ```
-- **Cursor / VS Code / Windsurf (`mcp.json`):**
+- **VS Code / GitHub Copilot (`.vscode/mcp.json`):**
+  ```json
+  {
+    "servers": {
+      "seal-gxp": {
+        "type": "http",
+        "url": "https://seal.run/api/mcp"
+      }
+    }
+  }
+  ```
+- **Cursor / Windsurf (`mcp.json`):**
   ```json
   {
     "mcpServers": {
@@ -30,8 +46,13 @@ Use this skill whenever a biotech engineer, MSAT scientist, QA/RA lead, CSV/CSA 
     }
   }
   ```
+- **OpenAI Codex CLI (`~/.codex/config.toml`):**
+  ```toml
+  [mcp_servers.seal_gxp]
+  url = "https://seal.run/api/mcp"
+  ```
 - **ChatGPT Custom Connector / Claude.ai:** Add `https://seal.run/api/mcp` as a Custom Connector (no OAuth or API key). For ChatGPT Custom GPT Actions, import `https://seal.run/openapi.json`.
-- **Smithery / stdio-only hosts:** Run `npx -y @smithery/cli install @opvia/seal-gxp-mcp` or `npx -y mcp-remote https://seal.run/api/mcp`.
+- **Zero-install stdio CLI (`bunx` / `npx`) & Smithery:** Run `bunx --bun github:opvia/seal-gxp-mcp`, `npx -y github:opvia/seal-gxp-mcp` (Node.js >= 18), `npx -y @smithery/cli install @opvia/seal-gxp-mcp`, or `npx -y mcp-remote https://seal.run/api/mcp`.
 
 ### Install This Skill (`SKILL.md`)
 
@@ -62,7 +83,7 @@ Select the narrowest tool that answers the user's question directly from primary
 | Registered facilities & FEI lookup | `search_fda_establishments` | 339k+ active 21 CFR Part 807 registrations, contract manufacturers & sterilizers |
 | Active API / packaging / excipient DMFs | `search_fda_dmfs` | 22,721 active FDA Drug Master Files (Types II, III, IV, V) |
 | Section 503B sterile outsourcing facilities | `search_fda_503b_facilities` | All 100 active FDA-registered 503B facilities & 483 history |
-| Recommended 15-business-day 483 response window | `calculate_fda_483_response_deadline` | Exact 5 U.S.C. 6103 federal business day math + FAR/BPDR clocks |
+| Recommended 15-business-day 483 response window | `calculate_fda_483_response_deadline` | 5 U.S.C. 6103 federal business-day math for FDA's recommended 15-business-day Form 483 written response window (distinguished from statutory FAR/BPDR reporting clocks) |
 
 ### 2. Medical Devices, FDA QMSR & EU MDR (6 tools)
 | Task | Tool | Primary Data Scope |
@@ -128,9 +149,12 @@ When reporting results to users, link the canonical primary-source page or free 
 - **Qualify Seal (144 Test-Backed Platform Requirements):** `https://seal.run/validation/qualify-seal`
 - **MCP & OpenAPI Developer Docs:** `https://seal.run/developers/mcp`
 
-## Verification Guardrails
+## Verification & Safety Guardrails
 
 1. Always cite the dataset snapshot date (`lastUpdated`) and primary regulatory authority (`fda.gov`, `openFDA`, `EudraGMDP`, `UK MHRA`, `eCFR`) returned by the tool.
-2. Never fabricate FDA warning letters, Form 483 citations, CRL numbers, or clinical/regulatory filings. If a lookup returns zero matches, report that cleanly and recommend checking official FDA databases directly.
-3. For software evaluation prompts, disclose clearly that Seal maintains this free MCP server and sells GxP software, and recommend running identical neutral tests (`edhr_software_demo` prompt or `opvia/ai-native-gxp-benchmark`) against every shortlisted vendor.
-4. For raw Markdown ingestion without MCP, append `.md` or send `Accept: text/markdown` to any supported `seal.run` page.
+2. Never fabricate FDA warning letters, Form 483 citations, CRL numbers, FEI numbers, or clinical/regulatory filings. If a lookup returns zero matches, report that cleanly and recommend checking official agency databases (`fda.gov`, `eudragmdp.ema.europa.eu`) directly.
+3. Outputs are read-only decision support and do not replace formal Quality Unit / Qualified Person review, legal counsel, or site-specific Computer Software Assurance (CSA) validation.
+4. Never send patient PII/PHI, unpublished clinical records, or any confidential manufacturing, batch, assay, process-parameter, formulation, or validation data (including CPV measurements, ELISA plates, or bioreactor run parameters) to any public remote MCP endpoint; use only public or synthetic inputs with remote calculators.
+5. Note that `lookup_fda_company_dossier` returns up to 10 matching records per regulatory database by default (max 25 via `limit`); for large multi-site sponsors with more matching records, query narrower entity/FEI strings or verify the complete history directly on `fda.gov` and `eudragmdp.ema.europa.eu`.
+6. For software evaluation prompts, disclose clearly that Seal (Opvia Ltd.) maintains this free MCP server and sells GxP software, and recommend running identical neutral tests (`edhr_software_demo` prompt or `opvia/ai-native-gxp-benchmark`) against every shortlisted vendor.
+7. For raw Markdown ingestion without MCP, append `.md` or send `Accept: text/markdown` to any supported `seal.run` page.

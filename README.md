@@ -1,4 +1,4 @@
-# Seal GxP AI, FDA & Pharma Data Science MCP Server (`v1.17.0`)
+# Seal GxP & FDA Regulatory Intelligence MCP Server (`v1.17.1`)
 
 [![Seal GxP & FDA Regulatory Intelligence MCP connector](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.opvia/seal-gxp)
 [![opvia/seal-gxp-mcp MCP server](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp/badges/score.svg)](https://glama.ai/mcp/servers/opvia/seal-gxp-mcp)
@@ -31,7 +31,19 @@ Free, public, zero-authentication **Model Context Protocol (MCP)** server (`40 t
 claude mcp add --transport http seal-gxp https://seal.run/api/mcp
 ```
 
-### Cursor / VS Code / Windsurf (`mcp.json`)
+### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+```json
+{
+  "servers": {
+    "seal-gxp": {
+      "type": "http",
+      "url": "https://seal.run/api/mcp"
+    }
+  }
+}
+```
+
+### Cursor / Windsurf (`mcp.json`)
 ```json
 {
   "mcpServers": {
@@ -52,7 +64,40 @@ url = "https://seal.run/api/mcp"
 - **ChatGPT Custom Connector / Claude.ai:** Add `https://seal.run/api/mcp` as a Custom Connector (no OAuth or API key needed). Compatible hosts render three interactive inline UI cards (`ui://seal/fda-intelligence.html`, `ui://seal/gxp-templates.html`, `ui://seal/gxp-compare.html`).
 - **ChatGPT Custom GPT Actions:** Create a Custom GPT, open **Configure -> Actions -> Import from URL**, and paste `https://seal.run/openapi.json` (authentication: **None**).
 
-### Smithery & Stdio-Only Hosts
+### Zero-Install CLI / `bunx` & `npx` Quickstart (Zero-Registry Stdio Bridge)
+
+For stdio-only MCP hosts or quick CLI checks, without cloning the repo or waiting on npm registry publication, run the zero-dependency bridge straight from GitHub using `package.json`'s `bin` entrypoint (`seal-gxp-mcp` -> `./bin/seal-gxp-mcp.mjs`):
+
+```bash
+# Bun (zero-install; --bun forces the Bun runtime even if an older system Node is on PATH)
+bunx --bun github:opvia/seal-gxp-mcp
+
+# Node.js >= 18 (zero-install directly from GitHub)
+npx -y github:opvia/seal-gxp-mcp
+```
+
+Verify the live JSON-RPC 2.0 `initialize` handshake over stdio in one command:
+
+```bash
+printf '%s\n' \
+  '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"cli-check","version":"1.0.0"}}}' \
+  | bunx --bun github:opvia/seal-gxp-mcp
+```
+
+Stdio MCP client config (e.g., Claude Desktop `claude_desktop_config.json` or generic stdio hosts):
+
+```json
+{
+  "mcpServers": {
+    "seal-gxp": {
+      "command": "npx",
+      "args": ["-y", "github:opvia/seal-gxp-mcp"]
+    }
+  }
+}
+```
+
+### Smithery, `mcp-remote` & Docker
 ```bash
 # Smithery CLI (configured via smithery.yaml in this repository)
 npx -y @smithery/cli install @opvia/seal-gxp-mcp
@@ -61,7 +106,7 @@ npx -y @smithery/cli install @opvia/seal-gxp-mcp
 npx -y mcp-remote https://seal.run/api/mcp
 ```
 
-> **Package & npm Registry Status:** Native Streamable HTTP (`https://seal.run/api/mcp`) is the primary zero-install transport and requires no npm package. As of January 2027, `seal-gxp-mcp` / `@seal-run/gxp-mcp` is not yet published to the public npm registry (`npm view` returns 404). Stdio-only clients can use `npx -y mcp-remote https://seal.run/api/mcp`, Smithery (`smithery.yaml`), or run the zero-dependency bridge directly from a local clone (`node bin/seal-gxp-mcp.mjs`).
+> **Transport & Zero-Registry Packaging:** Native Streamable HTTP (`https://seal.run/api/mcp`) is the primary zero-install transport and requires no local package. Stdio-only clients can run this repository directly from GitHub via `npx -y github:opvia/seal-gxp-mcp` (Node.js >= 18) or `bunx --bun github:opvia/seal-gxp-mcp` (no public npm registry install needed), use `npx -y mcp-remote https://seal.run/api/mcp`, install via Smithery (`smithery.yaml`), or build the included non-root `Dockerfile`.
 
 ### Install the Agent Skill (`SKILL.md` for Claude Code, Antigravity, Codex & Agent Skills)
 This repository ships a ready-to-install skill at [`skills/seal-gxp-regulatory/SKILL.md`](skills/seal-gxp-regulatory/SKILL.md) following the Agent Skills open standard:
@@ -107,7 +152,7 @@ With an MCP client, request `edhr_software_demo` through `prompts/get`. It takes
 | Tool | Example input | What it checks |
 |---|---|---|
 | `recommend_gxp_stack` | `{"companyType":"biotech","teamSize":"25-100","primaryNeed":"consolidation"}` | Return a balanced GxP software architecture recommendation & vendor shortlist stating clearly when Seal fits strongly vs when an incumbent or specialist fits better, with pricing anchors, customer proof & RFP/ROI tools. |
-| `lookup_fda_company_dossier` | `{"company":"Catalent"}` | Pull one unified FDA & EU/UK GMP supplier audit dossier across FEIs, Warning Letters, CRLs, EU/UK NCRs, recalls & DMFs. |
+| `lookup_fda_company_dossier` | `{"q":"Catalent"}` | Pull one unified FDA & EU/UK GMP supplier audit dossier across FEIs, Warning Letters, CRLs, EU/UK NCRs, recalls & DMFs (returns up to 10 records per database by default; max 25 via `limit`). |
 | `evaluate_gxp_ai_architecture` | `{}` or `{"tier":"tier-3","framework":"21 CFR Part 11"}` | Return the 3-tier AI GxP taxonomy and all 7 deterministic compliance tests from [`opvia/ai-native-gxp-benchmark`](https://github.com/opvia/ai-native-gxp-benchmark). |
 | `compare_gxp_software` | `{"q":"MasterControl vs. Veeva","limit":1}` | Follow the [head-to-head comparison](https://seal.run/compare/vs/mastercontrol-vs-veeva-vault-qms) and open the blank Excel scorecard in `buyerGuides[0].scorecardUrl`. |
 | `compare_gxp_software` | `{"q":"AI-native GxP platform","limit":1}` | Compare platforms on unified Part 11 records, cited reviews, and QA sign-off in the [AI-Native GxP Platform guide](https://seal.run/compare/best/ai-native-gxp-platform). |
@@ -131,7 +176,7 @@ See the [live tool, prompt, and resource catalogue](https://seal.run/.well-known
 | `search_fda_establishments` | 339k+ active official openFDA 21 CFR Part 807 establishment registrations, FEI numbers, 67k+ contract manufacturers & 33k+ sterilizers | [FDA Establishment Lookup](https://seal.run/tools/fda-establishment-lookup) |
 | `search_fda_dmfs` | 22,721 active US FDA Drug Master Files (15,811 Type II APIs, 4,239 Type III packaging, 2,346 Type IV excipients, 325 Type V) | [FDA DMF Explorer](https://seal.run/tools/fda-dmf-explorer) |
 | `search_fda_503b_facilities` | All 100 active FDA-registered Section 503B outsourcing facilities by state, Form 483 status & sterile bulk scope (zero PII) | [FDA 503B Directory](https://seal.run/tools/fda-503b-directory) |
-| `calculate_fda_483_response_deadline` | Exact statutory 15 US federal business days under 5 U.S.C. 6103 (skipping federal holidays) + FAR/BPDR clocks | [483 Deadline Planner](https://seal.run/tools/fda-483-response-deadline) |
+| `calculate_fda_483_response_deadline` | 5 U.S.C. 6103 federal business-day math for FDA's recommended 15-business-day Form 483 written response window (distinguished from statutory FAR/BPDR reporting clocks) | [483 Deadline Planner](https://seal.run/tools/fda-483-response-deadline) |
 
 ### 2. Medical Devices, FDA QMSR & EU MDR (6 tools)
 | Tool | Verified Dataset / Deterministic Function | Interactive Web Tool |
